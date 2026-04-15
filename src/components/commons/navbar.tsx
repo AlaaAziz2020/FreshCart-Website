@@ -1,7 +1,220 @@
-import React from 'react'
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import freshcart from "@/components/ui/freshcart-logo.svg";
+import { Input } from "@/components/ui/input";
+import searchicon from "@/components/ui/Search-icon.svg";
+// import logout from "@/components/ui/logout-icon.svg"
+import supporticon from "@/components/ui/support-icon.svg"
+import { ShoppingCart, UserRound, Menu, X, Heart,User } from "lucide-react";
+// import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div>Navbar</div>
-  )
+    <>
+    {/*navbar*/}
+      <nav className="bg-white border-t pt-1  px-5">
+        <div className="container flex items-center gap-6 justify-between ">
+
+          {/* logo */}
+          <Link href="/" className="flex items-center gap-5 pl-5">
+            <Image className="w-35"  src={freshcart} alt="logo"/>
+          </Link>
+
+          {/* search input */}
+          <div className="hidden md:flex relative w-150 mt-3 " >
+            <Input
+              className="w-full h-13 rounded-full  "
+              placeholder="Search for products, brands and more...."
+            />
+            <Image
+              src={searchicon}
+              alt="search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-green-600  rounded-full mx-2   w-10 pt-3  pb-3 h-10"
+         
+              
+            />
+          </div>
+          <div className="hidden md:flex items-center gap-4 pt-2 text-gray-700 font-medium">
+
+  <Link href="/home" className="hover:text-green-600">Home</Link>
+
+  <Link href="/products" className="hover:text-green-600">Shop</Link>
+
+  {/* <Link href="/categories" className="flex items-center gap-1 cursor-pointer hover:text-green-600">
+    Categories
+  </Link> */}
+  <DropdownMenu>
+  <DropdownMenuTrigger 
+    className="hover:text-green-600 cursor-pointer">
+      Categories
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuGroup>
+<DropdownMenuLabel  className="text-gray-500 text-sm">
+ <Link href="/categories"> All Categories</Link>
+</DropdownMenuLabel>
+    <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+  Electronics
+</DropdownMenuItem>
+
+<DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer w-64">
+  Women's Fashion
+</DropdownMenuItem>
+
+<DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+  Men's Fashion
+</DropdownMenuItem>
+
+<DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+  Beauty & Health
+</DropdownMenuItem>
+    </DropdownMenuGroup>
+  </DropdownMenuContent>
+</DropdownMenu>
+
+  <Link href="/brands" className="hover:text-green-600">Brands</Link>
+
+</div>
+
+{/* SUPPORT */}
+<div className="hidden md:flex items-center gap-2">
+  <div className="pt-3 pb-3 px-4 bg-green-50  rounded-full">
+    <Image className="w-7" src={supporticon} alt="" />
+  </div>
+  <div className="border-r border-gray-200 px-3 cursor-pointer flex flex-col">
+    <p className=" text-[12px] text-gray-400 ">Support</p>
+    <div className="flex flex-row">
+          <p className="text-xs  pt-1 font-semibold text-gray-700">
+      24/7</p>
+      <p className="text-xs  pt-1 font-semibold text-gray-700"> Help</p>
+    </div>
+  
+  </div>
+</div>
+
+      {/* icons */}
+<div className="flex justify-between items-center gap-7 cursor-pointer">
+
+  <Heart className="hidden md:block cursor-pointer w-6 text-gray-500" />
+
+  <Link href="/cart" className="relative">
+    <ShoppingCart className="cursor-pointer w-6 text-gray-600" />
+
+  </Link>
+
+  {/* Sign in */}
+  <button className="hidden md:flex justify-center gap-1  bg-green-600 text-white font-bold h-11 pt-2  pb-3  w-30  rounded-full cursor-pointer">
+    <User className="w-4 pt-1" />
+    <span className="text-sm pt-1">Sign In</span>
+  </button>
+
+  {/* MENU BUTTON */}
+  <button
+    className="md:hidden bg-green-600 text-white p-2 rounded-full"
+    onClick={() => setIsOpen(true)}
+  >
+    <Menu />
+  </button>
+
+</div>
+        </div>
+      </nav>
+          {/*Navbar*/}
+
+
+      {/* SIDEBAR */}
+      {isOpen && (
+        <div className="fixed inset-0 z-50">
+
+          {/* OVERLAY */}
+          <div
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setIsOpen(false)}
+          ></div>
+
+          {/* MENU */}
+          <div className="absolute left-0 top-0 h-full w-[320px] bg-black p-4 flex flex-col gap-6">
+
+            {/* HEADER */}
+            <div className="flex justify-between items-center bg-black">
+              <Image src={freshcart} alt="logo" width={120} />
+              <button onClick={() => setIsOpen(false)}>
+                <X />
+              </button>
+            </div>
+
+            {/* SEARCH */}
+            <div className="relative">
+              <Input
+                className="w-full h-10 rounded-full pr-12"
+                placeholder="Search products..."
+              />
+              <Image
+                src={searchicon}
+                alt="search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-green-600 p-2 rounded-full"
+                width={18}
+                height={18}
+              />
+            </div>
+
+            {/* LINKS */}
+            <div className="flex flex-col gap-5 text-lg">
+              <Link href="/home">Home</Link>
+              <Link href="/shop">Shop</Link>
+              <Link href="/categories">Categories</Link>
+              <Link href="/brands">Brands</Link>
+            </div>
+
+            <hr />
+
+            {/* WISHLIST + CART */}
+            <div className="flex flex-col justify-between gap-30">
+              <Link href="/wishlist" className="flex items-center  gap-5 ">
+                <Heart /> Wishlist
+              </Link>
+
+              <Link href="/cart" className="flex items-center gap-2">
+                <ShoppingCart /> Cart
+              </Link>
+            </div>
+
+            <hr />
+
+            {/* BUTTONS */}
+            {/* <div className="flex gap-3">
+              <button className=" w-4 bg-green-600 text-white px-4 py-2 rounded-lg w-full">
+                Sign In
+              </button>
+
+              <button className="border border-green-600 text-green-600 px-4 py-2 rounded-lg w-full">
+                Sign Up
+              </button>
+            </div> */}
+
+            {/* Support */}
+            <div className="bg-gray-100 p-4 rounded-lg">
+              <p className="text-sm">Need Help?</p>
+              <p className="text-green-600 text-sm">Contact Support</p>
+            </div>
+
+          </div>
+        </div>
+      )}
+    </>
+  );
 }

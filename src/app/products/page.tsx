@@ -1,119 +1,190 @@
-import { productI } from "@/types/product.type";
 import Image from "next/image";
+import { productI } from "@/types/product.type";
+import Link from "next/link";
 import {
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Heart, ShoppingCart,Eye, Star ,RefreshCw  } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import React from "react";
-import Link from "next/link";
+import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw  } from "lucide-react";
+import WishlistButton from "@/components/Wishlistbutton/page";
 
-export default async function Products() {
-  const response = await fetch(`${process.env.BASE_URL}/products`, {
+export default async function Products({
+    searchParams,
+}: {
+  searchParams: Promise<{ brand?: string }>;
+}) {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/products`, {
     method: "GET",
   });
-
+const { brand } = await searchParams;
   const data = await response.json();
-  const products: productI[] = data.data;
+const allProducts: productI[] = data.data;
 
+const products = brand
+  ? allProducts.filter((p) => p.brand?._id === brand)
+  : allProducts;
+  
+  console.log("brand:", brand);
+  let brandInfo = null;
+
+if (brand) {
+  const brandRes = await fetch(
+    `${process.env.BASE_URL}/brands/${brand}`
+  );
+  const brandData = await brandRes.json();
+  brandInfo = brandData.data;
+}
+// async function addToWishlist(id) {
+//   try {
+//     const token = localStorage.getItem("token");
+
+//     const res = await fetch(
+//       `${process.env.NEXT_PUBLIC_BASE_URL}/wishlist`,
+//       {
+//         method: "POST",
+//         headers: {
+//           "Content-Type": "application/json",
+//           token,
+//         },
+//         body: JSON.stringify({
+//           productId: id,
+//         }),
+//       }
+//     );
+
+//     const data = await res.json();
+//     console.log(data);
+
+//     alert("Added to wishlist ");
+
+//   } catch (err) {
+//     console.log(err);
+//   }
+// }
   return (
     <main>
-      <div className="container mx-4  pt-8 ">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 
-        xl:grid-cols-5 gap-3 ">
-          
-          {products.map((product) => (
-            
-            <React.Fragment key={product._id}>
-              
-              {/* <div className="w-72 h-full"> */}
-                
-                <Card className="pt-0 h-full">
-                  
-          <div className="relative ">
-            <Link href={`/products/${product._id}`}>
+      <div className="container mx-auto pt-8">
+        {brandInfo && (
+  <div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8">
+    <div className="max-w-6xl mx-auto flex items-center gap-6">
+
+      <div className="bg-white p-4 rounded-xl shadow-lg">
+    <Link>
+    <Image
+      src={brandInfo.imageCover}
+      width={1000}
+      height={1000}
+      className="w-full h-[190px] object-contain"
+      alt="product"
+    />
+  </Link>
+      </div>
+
+      <div>
+        <h1 className="text-3xl font-bold">
+          {brandInfo.name}
+        </h1>
+        <p className="text-sm opacity-90">
+          Shop {brandInfo.name} products
+        </p>
+      </div>
+
+    </div>
+  </div>
+)}
+        
+        {/* grid */}
+<div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+
+  {products.map((product) => (
+    <div key={product._id}>
+      <Link href={`/products/${product._id}`}>
+     <Card  className="relative cursor-pointer m-auto">
+
   <Image
     src={product.imageCover}
-    width={298}
-    height={297}
-    className="mx-auto h-[220px] w-39  object-cover rounded-none p-0"
-    alt={product.title}
+    width={1000}
+    height={1000}
+    className="w-full h-[190px] object-contain"
+    alt="product"
   />
+{/* icons */}
+<div className="absolute top-3 right-3 flex flex-col gap-2">
 
-  <div className="absolute right-3 top-3 rounded-full bg-white p-2 shadow cursor-pointer">
-    <Heart className="hover:text-red-500" size={18} />
+{/* <div
+  onClick={(e) => {
+    e.preventDefault(); 
+    addToWishlist(product._id);
+  }}
+  className="bg-white rounded-full p-2 shadow cursor-pointer"
+> */}
+  {/* <Heart className="text-gray-600 hover:text-red-500" size={18} /> */}
+  <WishlistButton id={product._id} />
+
+  <div className="bg-white rounded-full p-2 shadow cursor-pointer">
+    <RefreshCw className="text-gray-600 hover:text-green-500" size={18} />
   </div>
-  </Link>
-  <div className="absolute bottom-33 right-2 rounded-full bg-white p-2  shadow cursor-pointer ">
-          <RefreshCw  className="hover:text-green-500" size={18} />
+
+  <div className="bg-white rounded-full p-2 shadow cursor-pointer ">
+    <Eye className="text-gray-600 hover:text-green-500" size={18} />
   </div>
-   <div className="absolute top-24 right-2  rounded-full bg-white p-2 shadow cursor-pointer ">
-    <Eye className="hover:text-green-500" size={18} />
-  </div> 
 
 </div>
 
-                  <CardHeader className="flex-1">
-                    <div className="text-xs text-gray-500">
-                      {product.category.name}
-                    </div>
-                    
+  {/* HEADER */}
+  <CardHeader className="space-y-1">
 
-                    <CardTitle className="line-clamp-2 font-meduim">
-                      {product.title}
-                    </CardTitle>
+    <div className="text-gray-400 text-sm">
+      {product.category?.name}
+    </div>
 
-                 <div className="flex gap-2">
-  <div className="flex gap-1 items-center">
-    {[0, 1, 2, 3, 4].map((star, index) => {
-      const filledStars = index < Math.floor(product.ratingsAverage);
+    <CardTitle className="text-lg font-medium line-clamp-1">
+      {product.title}
+    </CardTitle>
 
-      return (
-        <React.Fragment key={index}>
-          <Star
-            size={16}
-            className={
-              filledStars
-                ? "text-yellow-500 fill-yellow-500"
-                : "text-gray-500 fill-gray-500"
-            }
-          />
-        </React.Fragment>
-      );
-    })}
-  </div>
+    {/*  rating */}
+    <div className="flex gap-1 items-center">
+      {[0, 1, 2, 3, 4].map((_, index) => (
+        <Star
+          key={index}
+          size={16}
+          className={
+            index < Math.floor(product.ratingsAverage)
+              ? "text-yellow-500 fill-yellow-500"
+              : "text-yellow-300"
+          }
+        />
+      ))}
 
-  <span className="text-sm text-gray-500">
-    {product.ratingsAverage}
-  </span>
+      <span className="text-sm text-gray-500">
+        {product.ratingsAverage} ({product.ratingsQuantity})
+      </span>
+    </div>
+
+  </CardHeader>
+
+  {/* price */}
+  <CardContent className="flex items-center justify-between">
+
+    <p className="text-lg font-semibold">
+      {product.price} EGP
+    </p>
+
+    <button className="flex h-10 w-10 items-center justify-center rounded-full bg-green-700 text-white hover:bg-green-600">
+      <Plus />
+    </button>
+
+  </CardContent>
+
+</Card>
+</Link>
+
+    </div>
+  ))}
+
 </div>
-                  </CardHeader>
-
-                  <CardContent>
-                    <p className="text-lg font-bold">
-                      {product.price} EGP
-                    </p>
-                  </CardContent>
-
-                  {/* <CardFooter className="flex items-center justify-between">
-                    <Button className="h-10 w-10 rounded-full p-0">
-                      <ShoppingCart size={18} />
-                    </Button>
-                  </CardFooter> */}
-
-                </Card>
-
-              {/* </div> */}
-
-            </React.Fragment>
-
-          ))}
-
-        </div>
       </div>
     </main>
   );

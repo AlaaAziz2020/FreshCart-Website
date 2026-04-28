@@ -29,16 +29,23 @@ export default async function CategoryDetails({
   const { categoryId } = params;
 
   const categoryRes = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}`,
+    { cache: "no-store" }
   );
+
+
   const categoryData = await categoryRes.json();
-  const category: Category = categoryData.data;
+  const category: Category = categoryData?.data;
 
   const subRes = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}/subcategories`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}/subcategories`,
+    { cache: "no-store" }
   );
-  const subData = await subRes.json();
-  const subcategories: SubCategory[] = subData.data || [];
+
+
+const subData = await subRes.json();
+const subcategories: SubCategory[] = subData.data || [];
+console.log(categoryId)
 
   return (
     <main>
@@ -55,7 +62,7 @@ export default async function CategoryDetails({
               <BreadcrumbSeparator />
 
               <BreadcrumbItem>
-                <BreadcrumbLink >
+                <BreadcrumbLink>
                   <Link href="/categories">Categories</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
@@ -69,18 +76,20 @@ export default async function CategoryDetails({
           </Breadcrumb>
 
           <div className="flex items-center gap-4">
-       {category?.image && (
-<Image
-  src={category?.image || "/placeholder.png"}
-  width={60}
-  height={60}
-  alt={category?.name || "Category"}
-  className="rounded-lg bg-white p-1"
-/>
-)}
+            {category?.image && (
+              <Image
+                src={category.image}
+                width={60}
+                height={60}
+                alt={category.name || "Category"}
+                className="rounded-lg bg-white p-1"
+              />
+            )}
 
             <div>
-              <h1 className="text-3xl font-bold">{category?.name || "Category"}</h1>
+              <h1 className="text-3xl font-bold">
+                {category?.name || "Category"}
+              </h1>
               <p className="text-sm opacity-80">
                 Choose a subcategory to browse products
               </p>
@@ -99,7 +108,7 @@ export default async function CategoryDetails({
             {subcategories.map((sub) => (
               <div
                 key={sub._id}
-                className="rounded-lg border p-4 text-center shadow-sm"
+                className="rounded-lg border p-4 text-center shadow"
               >
                 {sub.name}
               </div>

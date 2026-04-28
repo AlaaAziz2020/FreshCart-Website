@@ -7,6 +7,8 @@ import  phoneicon  from "@/components/ui/phone-icon.svg";
 import emailicon from "@/components/ui/email-icon.svg"
 import signinicon from "@/components/ui/signin-icon.svg"
 import signupicon from "@/components/ui/signup-icon.svg"
+import Link from "next/link";
+
 
 export default function Uppernav() {
   return (
@@ -114,19 +116,25 @@ export default function Uppernav() {
 
       <div className="flex items-center gap-2 cursor-pointer group ">
         {/* <Image src={signinicon} alt="" /> */}
-        <User className="w-4 text-gray-600 transition group-hover:text-green-600"  />
+      <Link href="/signin">
+          <User className="w-4 text-gray-600 transition group-hover:text-green-600"  />
         <span 
         className="text-[13px] font-semibold transition group-hover:text-green-500">
           Sign In
         </span>
+      </Link>
+    
       </div>
 
       <div className="flex items-center gap-2 cursor-pointer group">
         {/* <Image src={signupicon} alt="" /> */}
+              <Link href="/signup">
+
         <UserPlus className=" text-[13px] font-semibold transition group-hover:text-green-500 w-4" />
         <span className="text-[13px] font-semibold text-gray-600 whitespace-nowrap group-hover:text-green-500">
           Sign Up
         </span>
+        </Link>
       </div>
 
     </div>

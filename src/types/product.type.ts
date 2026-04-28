@@ -18,10 +18,13 @@ export interface productI {
   _id: string;
 }
 
-interface brandI {
+ interface brandI {
   image: string;
   name: string;
   slug: string;
   _id: string;
 }
+interface cartI{
+  product: productI;
 
+}

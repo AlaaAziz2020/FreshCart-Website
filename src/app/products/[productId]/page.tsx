@@ -19,6 +19,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+
 
 export default async function ProductDetails({
   params,
@@ -41,9 +44,10 @@ export default async function ProductDetails({
    <>
   
   <main>
-  <div className=" container  mx-auto my-10 max-w-5xl">
-    <Breadcrumb className="pt-5">
+  <div className=" container  mx-auto  max-w-5xl ">
+    <Breadcrumb className="pb-3">
       <BreadcrumbList>
+
         <BreadcrumbItem>
           <BreadcrumbLink >
             <Link className="text-lg font-semibold" href="/">Home</Link>
@@ -63,42 +67,41 @@ export default async function ProductDetails({
     </Breadcrumb>
     
     {/*cart*/}
-                    <Card className="pt-0 h-full grid grid-cols-3">
+                    <Card className=" grid grid-cols-3 gap-6 p-6 rounded-2xl shadow-sm">
                                   <div className="relative ">
             <Link href={`/products/${product._id}`}>
                 <div className="col-span-1">
- <Image
-    src={product.imageCover}
+                  <Carousel>
+                    <CarouselContent>
+                      {product.images.map((img,index)=><React.Fragment key={index}>
+     <CarouselItem>
+       <Image
+    src={img}
     width={298}
-    height={297}
-    className="mx-auto h-[220px] w-39  object-cover rounded-none p-0"
+    height={270}
+    className="mx-auto  w-75 px-3  object-cover rounded-none pb-7 h-80"
     alt={product.title}
   />
+
+                      </CarouselItem>
+                      </React.Fragment>
+                      )}
+                 
+                    </CarouselContent>
+                  </Carousel>
+
                         </div>
- 
 
-  <div className="absolute right-3 top-3 rounded-full bg-white p-2 shadow cursor-pointer">
-    <Heart className="hover:text-red-500" size={18} />
-  </div>
   </Link>
-  <div className="absolute bottom-33 right-2 rounded-full bg-white p-2  shadow cursor-pointer ">
-          <RefreshCw  className="hover:text-green-500" size={18} />
-  </div>
-   <div className="absolute top-24 right-2  rounded-full bg-white p-2 shadow cursor-pointer ">
-    <Eye className="hover:text-green-500" size={18} />
-  </div> 
-
 </div>
-                    
-                            <div className="col-span-2">
+                            <div className="col-span-2 space-y-2">
                                 <Link href={`/products/${product._id}`}>
                            
-                              <CardHeader className="flex-1">
+                              <CardHeader className="flex-1 pt-5 pb-5">
                     <div className="card-brand text-lg text-gray-500 ">
                       {product.brand.name}
                     </div>
-                    
-
+              
                     <CardTitle className="line-clamp-2 font-meduim">
                       {product.title}
                     </CardTitle>
@@ -115,7 +118,7 @@ export default async function ProductDetails({
             className={
               filledStars
                 ? "text-yellow-500 fill-yellow-500"
-                : "text-gray-500 fill-gray-500"
+                : "text-yellow-500"
             }
           />
         </React.Fragment>
@@ -135,18 +138,16 @@ export default async function ProductDetails({
                     </p>
                   </CardContent>
                        </Link>
-                        </div>
+                                <CardFooter className="gap-2 bg-transparent border-0 pb-0  ">
+                    <Button className="grow cursor-pointer p-5">
+                      <ShoppingCart  className="w-100"/>
+                      <p className="text-sm font-bold">Add To Cart</p>
+                      {/* <Heart className="cursor-pointer" /> */}
                   
-
-
-                
-
-                  {/* <CardFooter className="flex items-center justify-between">
-                    <Button className="h-10 w-10 rounded-full p-0">
-                      <ShoppingCart size={18} />
                     </Button>
-                  </CardFooter> */}
-
+                  </CardFooter> 
+                        </div>
+          
                 </Card>
     {/*cart*/}
 

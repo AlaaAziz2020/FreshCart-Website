@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import freshcart from "@/components/ui/freshcart-logo.svg";
@@ -20,8 +20,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export default function Navbar() {
+export default  function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+  fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/categories`)
+    .then(res => res.json())
+    .then(data => setCategories(data.data));
+}, []);
 
   return (
     <>
@@ -68,19 +75,32 @@ export default function Navbar() {
  <Link href="/categories"> All Categories</Link>
 </DropdownMenuLabel>
     <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+       <Link href="/categories">
+
   Electronics
+  </Link>
 </DropdownMenuItem>
 
 <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer w-64">
+         <Link href="/categories">
+
   Women's Fashion
+  </Link>
 </DropdownMenuItem>
 
 <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+         <Link href="/categories">
+
   Men's Fashion
+  </Link>
 </DropdownMenuItem>
 
+
 <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+         <Link href="/categories">
+
   Beauty & Health
+  </Link>
 </DropdownMenuItem>
     </DropdownMenuGroup>
   </DropdownMenuContent>
@@ -92,8 +112,8 @@ export default function Navbar() {
 
 {/* SUPPORT */}
 <div className="hidden md:flex items-center gap-2">
-  <div className="pt-3 pb-3 px-4 bg-green-50  rounded-full">
-    <Image className="w-7" src={supporticon} alt="" />
+  <div className="pt-3 pb-3 px-3 bg-green-50  rounded-full cursor-pointer">
+    <Image className="w-4" src={supporticon} alt="" />
   </div>
   <div className="border-r border-gray-200 px-3 cursor-pointer flex flex-col">
     <p className=" text-[12px] text-gray-400 ">Support</p>
@@ -108,8 +128,10 @@ export default function Navbar() {
 
       {/* icons */}
 <div className="flex justify-between items-center gap-7 cursor-pointer">
-
+<Link href="/wishlist">
   <Heart className="hidden md:block cursor-pointer w-6 text-gray-500" />
+
+</Link>
 
   <Link href="/cart" className="relative">
     <ShoppingCart className="cursor-pointer w-6 text-gray-600" />
@@ -119,7 +141,10 @@ export default function Navbar() {
   {/* Sign in */}
   <button className="hidden md:flex justify-center gap-1  bg-green-600 text-white font-bold h-11 pt-2  pb-3  w-30  rounded-full cursor-pointer">
     <User className="w-4 pt-1" />
+    <Link href="/signin">
+   
     <span className="text-sm pt-1">Sign In</span>
+     </Link>
   </button>
 
   {/* MENU BUTTON */}

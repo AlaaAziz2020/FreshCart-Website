@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/commons/navbar";
 import Footer from "@/components/commons/footer";
 import Uppernav from "@/components/commons/uppernav";
+import { Toaster } from "sonner";
 
 const exo = Exo({
   subsets: ["latin"],
@@ -25,8 +26,11 @@ export default function RootLayout({
       <body className={`${exo.className} antialiased`}>
         <Uppernav/>
         <Navbar />
-
-        {children}
+        <div className="">
+            {children}
+        </div>
+       
+        <Toaster position="top-center" richColors/>
         <Footer />
       </body>
     </html>

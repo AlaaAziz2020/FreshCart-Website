@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card";
 import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw  } from "lucide-react";
 import WishlistButton from "@/components/Wishlistbutton/page";
+import { addProductToCart } from "@/actions/cart.action";
 
 export default async function Products({
     searchParams,
@@ -63,6 +64,7 @@ if (brand) {
 //     console.log(err);
 //   }
 // }
+
   return (
     <main>
       <div className="container mx-auto pt-8">
@@ -71,7 +73,7 @@ if (brand) {
     <div className="max-w-6xl mx-auto flex items-center gap-6">
 
       <div className="bg-white p-4 rounded-xl shadow-lg">
-    <Link>
+    <Link href="">
     <Image
       src={brandInfo.imageCover}
       width={1000}

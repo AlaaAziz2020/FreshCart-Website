@@ -21,6 +21,8 @@ import {
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { addProductToCart } from "@/actions/cart.action";
+import AddToCartBtn from "@/components/cart/AddToCartBtn";
 
 
 export default async function ProductDetails({
@@ -39,6 +41,10 @@ export default async function ProductDetails({
 
   const product: productI = data.data;
   console.log(product);
+  async function addToCart(productId:string){
+    const response = await addProductToCart(productId);
+    console.log(response)
+}
 
   return(
    <>
@@ -49,14 +55,14 @@ export default async function ProductDetails({
       <BreadcrumbList>
 
         <BreadcrumbItem>
-          <BreadcrumbLink >
-            <Link className="text-lg font-semibold" href="/">Home</Link>
+          <BreadcrumbLink 
+             className="text-lg font-semibold" href="/">Home
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink >
-            <Link className="text-lg font-semibold" href="/products">Products</Link>
+          <BreadcrumbLink 
+            className="text-lg font-semibold" href="/products">Products
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -138,14 +144,16 @@ export default async function ProductDetails({
                     </p>
                   </CardContent>
                        </Link>
-                                <CardFooter className="gap-2 bg-transparent border-0 pb-0  ">
-                    <Button className="grow cursor-pointer p-5">
+                                {/* <CardFooter className="gap-2 bg-transparent border-0 pb-0  "> */}
+                     {/* <CardFooter onClick={()=>addToCart(product._id)} className="grow cursor-pointer p-5"> 
                       <ShoppingCart  className="w-100"/>
                       <p className="text-sm font-bold">Add To Cart</p>
-                      {/* <Heart className="cursor-pointer" /> */}
-                  
-                    </Button>
-                  </CardFooter> 
+                      <AddToCartBtn prodId={product._id} />
+                     {/* </CardFooter>  */}
+                  {/* </CardFooter>   */}
+                  <CardFooter className="gap-2 bg-transparent border-0 pb-0">
+  <AddToCartBtn prodId={product._id} />
+</CardFooter>
                         </div>
           
                 </Card>

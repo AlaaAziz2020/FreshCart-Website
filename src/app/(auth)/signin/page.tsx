@@ -17,6 +17,7 @@ import axios from "axios";
 import { loginUser } from "@/services/auth.services";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { signIn } from "next-auth/react";
 
 
 export default function SignIn() {
@@ -45,25 +46,23 @@ export default function SignIn() {
 
 // }
 async function handleLogin(data: loginTypeSchema) {
-  console.log(data);
-  const response = await loginUser(data);
+  const response = await signIn("credentials", {
+    email: data.email,
+    password: data.password,
+    redirect: false,
+    // callbackUrl: "/products"
+  });
+
   console.log(response);
 
-  if(response.message === "success"){
-            localStorage.setItem("token", response.token);
-
-    // login 
-    router.push("/home")
-    // toast
-    toast.success("user login Successfully");
-  }else{
-    toast.error("user login failed");
-  
-
+  if (response?.ok) {
+    router.push("/products");
+    toast.success("User login Successfully");
+    // tmmam
+  } else {
+    toast.error(response?.error || "User login failed");
   }
-  
 }
-
   return (
     <main className="mt-30">
    <div className="max-w-5xl mx-auto">

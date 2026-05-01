@@ -15,7 +15,6 @@ export default async function CatSection() {
 
     return (
       <div>
-        {/* اعرضي الداتا هنا */}
       </div>
     );
   } catch (error) {

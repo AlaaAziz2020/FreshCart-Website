@@ -19,6 +19,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useSession } from "next-auth/react";
 
 export default  function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,7 +30,8 @@ export default  function Navbar() {
     .then(res => res.json())
     .then(data => setCategories(data.data));
 }, []);
-
+const {data : session , status} =useSession();
+// console.log(session , status , "session and status") ;
   return (
     <>
     {/*navbar*/}
@@ -64,6 +66,9 @@ export default  function Navbar() {
   {/* <Link href="/categories" className="flex items-center gap-1 cursor-pointer hover:text-green-600">
     Categories
   </Link> */}
+  {session && <>
+  <p>{`Welcome ${session.user?.name}`}</p>
+  </>}
   <DropdownMenu>
   <DropdownMenuTrigger 
     className="hover:text-green-600 cursor-pointer">

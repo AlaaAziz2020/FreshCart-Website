@@ -1,69 +1,219 @@
-import Image from "next/image";
+import React from 'react'
+import Image  from 'next/image'
+import homebanner from "@/components/ui/home-slider.png"
+import shippingicon from "@/components/ui/blueicon-icon.svg"
+import paymentcard from "@/components/ui/payment-card.svg"
+import returnscard from "@/components/ui/returns-card.svg"
+import supportcard from "@/components/ui/support-card.svg"
+import { Van} from "lucide-react";
+
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import CatSection from '../app/catsection/page'
 
 export default function Home() {
   return (
     <>
-    <h2 className="text-center"></h2>
-    
+    {/*Slider */}
+   <Carousel className="w-full mt-3 ">
+    <CarouselContent className=''>
+        {[1, 2, 3].map((_, index) => (
+            <CarouselItem key={index}>
+            <div className="relative w-full h-[400px] ">
+              <Image
+                  src={homebanner}
+                  alt="banner"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+                
+               <div className=" absolute inset-0 bg-green-500/70 flex items-center">
+                  <div className="container px-15 text-white">
+
+                    <h1 className="banner-text text-sm md:text-3xl font-bold mb-4 leading-tight">
+                      Fresh Products Delivered <br />
+                      to your Door
+                    </h1>
+
+                    <p className="banner-text text-lg mb-6">
+                      Get 20% off your first order
+                    </p>
+
+                    <div className=" banner-text flex gap-2">
+                      <button className="bg-white text-green-600 px-6 py-2 rounded-lg font-semibold cursor-pointer transition-transform duration-400 hover:scale-110">
+                        Shop Now
+                      </button>
+
+                      <button className="border border-white/50 bg-transparent px-6 py-2 rounded-lg cursor-pointer transition-transform duration-400 hover:scale-110 font-bold">
+                        View Deals
+                      </button>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+        
+          </CarouselItem>
+        ))}
+      </CarouselContent >
+           <CarouselPrevious className="left-4 text-green-400 w-14 h-13  cursor-pointer transition-transform duration-300 transform hover:scale-110  " />
+        <CarouselNext className="right-4 text-green-400 w-14 h-13  cursor-pointer transition-transform duration-300 transform hover:scale-110 " />
+  
+    </Carousel>
+      {/*Silder*/}
+
+
+      {/* cards */}
+      <div className='home-cards bg-gray-50 py-8'>
+        <div className='container mx-auto px-8'>
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 transition-transform duration-400">
+          {/*col 1 */}
+ <div className="w-full">
+  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition">
+      <CardHeader className='flex flex-col '>
+        {/* <Van className="text-blue-600" /> */}
+      <div className="flex flex-nowrap gap-3">
+        <span className='bg-blue-50 rounded-full p-3'>
+        <Image className='w-6' src={shippingicon}  alt="" />
+        </span>
+    <div className="flex flex-col gap-2 pt-2">
+
+      <h3 className="text-sm text-gray-800 font-semibold leading-none">
+        Free Shipping
+      </h3>
+      <p className="text-gray-500 text-xs leading-none">
+        On orders over 500 EGP
+      </p>
+
+    </div>
+    </div>
+      
+
+        <CardDescription>
+          {/* This card uses the small size variant. */}
+        </CardDescription>
+      </CardHeader>
+
+    </Card>
+    </div>
+            {/*col 1 */}
+        {/*col 2 */}
+<div className="w-full">
+  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition">
+      <CardHeader className='flex flex-col  '>
+        {/* <Van className="text-blue-600" /> */}
+      <div className="flex flex-nowrap gap-3">
+        <span className='bg-emerald-50 rounded-full p-3'>
+        <Image className='w-6' src={paymentcard}  alt="" />
+        </span>
+    <div className="flex flex-col gap-1 pt-1">
+
+      <h3 className="text-sm text-gray-800 font-semibold leading-none">
+        Secure Payment
+      </h3>
+
+      <p className="text-gray-500 text-xs leading-none">
+        100% secure transactions
+      </p>
+
+    </div>
+    </div>
+      
+
+        <CardDescription>
+          {/* This card uses the small size variant. */}
+        </CardDescription>
+      </CardHeader>
+
+    </Card>
+    </div>
+        {/*col 2 */}
+                {/*col 3 */}
+<div className="w-full">
+  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition">
+      <CardHeader className='flex flex-col  '>
+        {/* <Van className="text-blue-600" /> */}
+      <div className="flex flex-nowrap gap-3">
+        <span className='bg-orange-50 rounded-full p-3'>
+        <Image className='w-6' src={returnscard}  alt="" />
+        </span>
+
+    <div className="flex flex-col gap-1 pt-1">
+
+      <h3 className="text-sm text-gray-800 font-semibold leading-none">
+       Easy Returns
+      </h3>
+      <p className="text-gray-500 text-xs leading-none">
+        On orders over 500 EGP
+      </p>
+    </div>
+    </div>
+        <CardDescription>
+          {/* This card uses the small size variant. */}
+        </CardDescription>
+      </CardHeader>
+
+    </Card>
+    </div>
+            {/*col 3 */}
+            {/*col 4 */}
+<div className="w-full">
+  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition">
+      <CardHeader className='flex flex-col  '>
+        {/* <Van className="text-blue-600" /> */}
+      <div className="flex flex-nowrap gap-3">
+        <span className='bg-purple-50 rounded-full p-3'>
+        <Image className='w-6' src={supportcard}  alt="" />
+        </span>
+    <div className="flex flex-col gap-1 pt-1">
+
+      <h3 className="text-sm font-semibold leading-none text-gray-800">
+        Free Shipping
+      </h3>
+
+      <p className="text-gray-500 text-xs leading-none">
+        On orders over 500 EGP
+      </p>
+
+    </div>
+    </div>
+      
+
+        <CardDescription>
+          {/* This card uses the small size variant. */}
+        </CardDescription>
+      </CardHeader>
+
+    </Card>
+    </div>
+                {/*col 4 */}
+
+</div>
+
+        </div>
+      </div>
+      {/* cards */ }
+      {/* cat section */}
+      <CatSection/>
+      {/* cat section */}
+
     </>
-    // <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-    //   <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-    //     <Image
-    //       className="dark:invert"
-    //       src="/next.svg"
-    //       alt="Next.js logo"
-    //       width={100}
-    //       height={20}
-    //       priority
-    //     />
-    //     <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-    //       <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-    //         To get started, edit the page.tsx file.
-    //       </h1>
-    //       <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-    //         Looking for a starting point or more instructions? Head over to{" "}
-    //         <a
-    //           href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-    //           className="font-medium text-zinc-950 dark:text-zinc-50"
-    //         >
-    //           Templates
-    //         </a>{" "}
-    //         or the{" "}
-    //         <a
-    //           href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-    //           className="font-medium text-zinc-950 dark:text-zinc-50"
-    //         >
-    //           Learning
-    //         </a>{" "}
-    //         center.
-    //       </p>
-    //     </div>
-    //     <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-    //       <a
-    //         className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-    //         href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-    //         target="_blank"
-    //         rel="noopener noreferrer"
-    //       >
-    //         <Image
-    //           className="dark:invert"
-    //           src="/vercel.svg"
-    //           alt="Vercel logomark"
-    //           width={16}
-    //           height={16}
-    //         />
-    //         Deploy Now
-    //       </a>
-    //       <a
-    //         className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-    //         href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-    //         target="_blank"
-    //         rel="noopener noreferrer"
-    //       >
-    //         Documentation
-    //       </a>
-    //     </div>
-    //   </main>
-    // </div>
-  );
+  )
 }

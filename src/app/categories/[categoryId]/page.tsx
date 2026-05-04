@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -21,31 +24,42 @@ type Category = {
   image: string;
 };
 
-export default async function CategoryDetails({
+export default function CategoryDetails({
   params,
 }: {
   params: { categoryId: string };
 }) {
   const { categoryId } = params;
 
-  const categoryRes = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}`,
-    { cache: "no-store" }
-  );
+  const [category, setCategory] = useState<Category | null>(null);
+  const [subCategory, setSubcategory] = useState<SubCategory[]>([]);
+  const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    async function loadData() {
+      const catRes = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}`
+      );
+      const catData = await catRes.json();
+      setCategory(catData.data);
 
-  const categoryData = await categoryRes.json();
-  const category: Category = categoryData?.data;
+      const subRes = await fetch(
+  `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}/subcategories`
+      );
+      const subData = await subRes.json();
+      setSubcategory(subData.data || []);
 
-  const subRes = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${categoryId}/subcategories`,
-    { cache: "no-store" }
-  );
+      setLoading(false);
+    }
 
+    loadData();
+  }, [categoryId]);
 
-const subData = await subRes.json();
-const subcategories: SubCategory[] = subData.data || [];
-console.log(categoryId)
+  if (loading) {
+    return (
+      <div className="text-center py-10 text-xl font-semibold">Loading...</div>
+    );
+  }
 
   return (
     <main>
@@ -54,7 +68,7 @@ console.log(categoryId)
           <Breadcrumb className="mb-4">
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink >
+                <BreadcrumbLink>
                   <Link href="/">Home</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
@@ -70,7 +84,7 @@ console.log(categoryId)
               <BreadcrumbSeparator />
 
               <BreadcrumbItem>
-                <BreadcrumbPage>{category?.name || "Category"}</BreadcrumbPage>
+                <BreadcrumbPage>{category?.name}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
@@ -81,15 +95,13 @@ console.log(categoryId)
                 src={category.image}
                 width={60}
                 height={60}
-                alt={category.name || "Category"}
+                alt={category.name}
                 className="rounded-lg bg-white p-1"
               />
             )}
 
             <div>
-              <h1 className="text-3xl font-bold">
-                {category?.name || "Category"}
-              </h1>
+              <h1 className="text-3xl font-bold">{category?.name}</h1>
               <p className="text-sm opacity-80">
                 Choose a subcategory to browse products
               </p>
@@ -101,17 +113,16 @@ console.log(categoryId)
       <div className="container mx-auto max-w-5xl py-8">
         <h2 className="mb-4 text-xl font-semibold">Subcategories</h2>
 
-        {subcategories.length === 0 ? (
+        {subCategory.length === 0 ? (
           <p className="text-gray-500">No subcategories found.</p>
         ) : (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {subcategories.map((sub) => (
-              <div
-                key={sub._id}
-                className="rounded-lg border p-4 text-center shadow"
-              >
-                {sub.name}
-              </div>
+            {subCategory.map((sub) => (
+<Link href={`/products?subcategory=${sub._id}`}>
+                <div className="rounded-lg border p-6 text-center shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer bg-white">
+                  <p className="font-semibold text-gray-700">{sub.name}</p>
+                </div>
+              </Link>
             ))}
           </div>
         )}

@@ -52,3 +52,30 @@ export const loginSchema = z.object({
 
 
 export type loginTypeSchema = z.infer<typeof loginSchema>;
+
+
+
+export const checkoutSchema = z.object({
+  shippingAddress: z.object({
+    details: z
+      .string()
+      .nonempty("Details is required"),
+
+    phone: z
+      .string()
+      .nonempty("Phone is required")
+      .regex(/^01[0125][0-9]{8}$/, "Phone not valid"),
+
+    city: z
+      .string()
+      .nonempty("City is required"),
+
+    postalCode: z
+      .string()
+      .nonempty("Postal Code is required"),
+  }),
+});
+
+
+
+export type checkoutTypeSchema = z.infer<typeof checkoutSchema>;

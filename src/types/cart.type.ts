@@ -5,6 +5,7 @@ export interface cartI {
   message: string;
   numOfCartItems: number;
   data: cartDataI;
+  cartId:number
 }
 
 export interface cartDataI {
@@ -58,4 +59,12 @@ export interface subcategoryI {
   name: string;
   slug: string;
   category: string;
+}
+export interface ShippDataI {
+  shippingAddress: {
+    details: string;
+    phone: string;
+    city: string;
+    postalCode: string;
+  };
 }

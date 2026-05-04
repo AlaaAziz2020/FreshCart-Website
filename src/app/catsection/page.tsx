@@ -22,7 +22,7 @@ export default async function CatSection() {
 
     return (
       <div className="text-center py-10 text-red-500">
-        Failed to load categories 😢
+        Failed to load categories 
       </div>
     );
   }

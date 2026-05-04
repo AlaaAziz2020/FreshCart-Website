@@ -3,7 +3,7 @@ import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {loginSchema, loginTypeSchema} from "@/schemas/auth.schemas"
+import {loginSchema, loginTypeSchema,checkoutSchema,checkoutTypeSchema} from "@/schemas/auth.schemas"
 import {zodResolver} from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -120,11 +120,7 @@ async function handleLogin(data: loginTypeSchema) {
           </Button>
           </form>
 
-
-      
-
-      
-      </Card>
+            </Card>
     </div>
     </main>
  

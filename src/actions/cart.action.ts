@@ -1,11 +1,12 @@
 "use server";
 
 import { getUserToken } from "@/lib/authOptions";
+import { ShippDataI } from "@/types/cart.type";
 
 export async function addProductToCart(productId: string) {
 const token = await getUserToken();
   if (!token) {
-    throw new Error("Unauthenticated User");
+    throw new Error("You Are Not AUthorized To Do This Action");
   }
  
   const response = await fetch("https://ecommerce.routemisr.com/api/v1/cart", {
@@ -21,13 +22,13 @@ const token = await getUserToken();
 
   return data;
 }
-export async function getCart() {
+export async function getLoggedUserCart() {
 const token = await getUserToken();
   if (!token) {
     throw new Error("Unauthenticated User");
   }
 
-  const response = await fetch("https://ecommerce.routemisr.com/api/v1/cart", {
+  const response = await fetch("https://ecommerce.routemisr.com/api/v2/cart", {
     method: "GET",
     headers: {
       token: token,
@@ -74,5 +75,46 @@ const token = await getUserToken();
 
   const data = await response.json();
 
+  return data;
+}
+
+export async function clearCart() {
+const token = await getUserToken();
+  if (!token) {
+    throw new Error("Unauthenticated User");
+  }
+
+  const response = await fetch("https://ecommerce.routemisr.com/api/v1/cart", {
+    method: "DELETE",
+    headers: {
+      token: token,
+      "Content-Type": "application/json",
+    },
+  });
+
+  const data = await response.json();
+
+  return data;
+}
+export async function cashCheckout(cartData: ShippDataI, cartId: number) {
+  const token = await getUserToken();
+
+  if (!token) {
+    throw new Error("You are Not Authorized to do this Action");
+  }
+
+  const response = await fetch(
+    `https://ecommerce.routemisr.com/api/v2/orders/${cartId}`,
+    {
+      method: "POST",
+      body: JSON.stringify(cartData),
+      headers: {
+        token: token as string,
+        "content-type": "application/json",
+      },
+    }
+  );
+
+  const data = await response.json();
   return data;
 }

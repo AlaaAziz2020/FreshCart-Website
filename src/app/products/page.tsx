@@ -7,83 +7,111 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw  } from "lucide-react";
+import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw, Box  } from "lucide-react";
 import WishlistButton from "@/components/Wishlistbutton/page";
 import { addProductToCart } from "@/actions/cart.action";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 export default async function Products({
     searchParams,
 }: {
-  searchParams: Promise<{ brand?: string }>;
-}) {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/products`, {
-    method: "GET",
-  });
-const { brand } = await searchParams;
-  const data = await response.json();
-const allProducts: productI[] = data.data;
+searchParams: Promise<{ brand?: string; subcategory?: string; category?: string }>;}) {
 
-const products = brand
+const { brand, subcategory, category } = await searchParams;
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/products`);
+  const data = await response.json();
+
+  const allProducts: productI[] = data.data;
+
+  const products = subcategory
+  
+  ? allProducts.filter((p) => p.subcategory?._id === subcategory)
+  : brand
   ? allProducts.filter((p) => p.brand?._id === brand)
+  : category
+  ? allProducts.filter((p) => p.category?._id === category)
   : allProducts;
   
-  console.log("brand:", brand);
+
   let brandInfo = null;
+  let categoryInfo = null;
 
-if (brand) {
-  const brandRes = await fetch(
-    `${process.env.BASE_URL}/brands/${brand}`
+if (category) {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/categories/${category}`
   );
-  const brandData = await brandRes.json();
-  brandInfo = brandData.data;
+  const data = await res.json();
+  categoryInfo = data.data;
 }
-// async function addToWishlist(id) {
-//   try {
-//     const token = localStorage.getItem("token");
 
-//     const res = await fetch(
-//       `${process.env.NEXT_PUBLIC_BASE_URL}/wishlist`,
-//       {
-//         method: "POST",
-//         headers: {
-//           "Content-Type": "application/json",
-//           token,
-//         },
-//         body: JSON.stringify({
-//           productId: id,
-//         }),
-//       }
-//     );
-
-//     const data = await res.json();
-//     console.log(data);
-
-//     alert("Added to wishlist ");
-
-//   } catch (err) {
-//     console.log(err);
-//   }
-// }
+  if (brand) {
+    const brandRes = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/brands/${brand}`
+    );
+    const brandData = await brandRes.json();
+    brandInfo = brandData.data;
+  }
 
   return (
     <main>
       <div className="container mx-auto pt-8">
+        
         {brandInfo && (
-  <div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8">
+  <div className="bg-gradient-to-r from-green-500 to-green-400  text-white py-12 px-6 mb-8">
+   <div className="max-w-6xl mx-auto">
+
+ <Breadcrumb className="mb-6">
+  <BreadcrumbList className="text-white/80 text-sm">
+
+              <BreadcrumbItem>
+                <BreadcrumbLink>
+                  <Link href="/" className="text-gray-100 text-sm hover:text-white hover:font-bold transition-colors">
+                    Home
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+
+              <BreadcrumbSeparator className="text-white" />
+
+              <BreadcrumbItem>
+                <BreadcrumbLink>
+                  <Link href="/brands" className="text-gray-100 text-sm hover:text-white hover:font-bold transition-colors">
+                    Brands
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+
+              <BreadcrumbSeparator className="text-white" />
+
+              <BreadcrumbItem>
+                <BreadcrumbPage className="text-white text-sm font-semibold">
+                  {brandInfo.name}
+                </BreadcrumbPage>
+              </BreadcrumbItem>
+
+            </BreadcrumbList>
+          </Breadcrumb>
+          </div>
     <div className="max-w-6xl mx-auto flex items-center gap-6">
 
-      <div className="bg-white p-4 rounded-xl shadow-lg">
-    <Link href="">
-    <Image
-      src={brandInfo.imageCover}
-      width={1000}
-      height={1000}
-      className="w-full h-[190px] object-contain"
-      alt="product"
-    />
-  </Link>
-      </div>
-
+      <div className="bg-white p-4 rounded-xl shadow-lg flex items-center justify-center w-[80px] h-[80px]">
+      {/* Breadcrumb */}
+        
+  <Image
+    src={brandInfo.image}
+    width={60}
+    height={60}
+    className="object-contain"
+    alt={brandInfo.name}
+  />
+</div>
       <div>
         <h1 className="text-3xl font-bold">
           {brandInfo.name}
@@ -96,98 +124,128 @@ if (brand) {
     </div>
   </div>
 )}
-        
-        {/* grid */}
-<div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 
-  {products.map((product) => (
-    <div key={product._id}>
-      <Link href={`/products/${product._id}`}>
-     <Card  className="relative cursor-pointer m-auto">
+     {categoryInfo && (
+  <div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8">
+    
+    <div className="max-w-6xl mx-auto">
 
-  <Image
-    src={product.imageCover}
-    width={1000}
-    height={1000}
-    className="w-full h-[190px] object-contain"
-    alt="product"
-  />
-{/* icons */}
-<div className="absolute top-3 right-3 flex flex-col gap-2">
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList className="text-white/80 text-sm">
 
-{/* <div
-  onClick={(e) => {
-    e.preventDefault(); 
-    addToWishlist(product._id);
-  }}
-  className="bg-white rounded-full p-2 shadow cursor-pointer"
-> */}
-  {/* <Heart className="text-gray-600 hover:text-red-500" size={18} /> */}
-  <WishlistButton id={product._id} />
+          <BreadcrumbItem>
+            <Link href="/">Home</Link>
+          </BreadcrumbItem>
 
-  <div className="bg-white rounded-full p-2 shadow cursor-pointer">
-    <RefreshCw className="text-gray-600 hover:text-green-500" size={18} />
-  </div>
+          <BreadcrumbSeparator />
 
-  <div className="bg-white rounded-full p-2 shadow cursor-pointer ">
-    <Eye className="text-gray-600 hover:text-green-500" size={18} />
-  </div>
+          <BreadcrumbItem>
+            <Link href="/categories">Categories</Link>
+          </BreadcrumbItem>
 
-</div>
+          <BreadcrumbSeparator />
 
-  {/* HEADER */}
-  <CardHeader className="space-y-1">
+          <BreadcrumbItem>
+            <BreadcrumbPage>
+              {categoryInfo.name}
+            </BreadcrumbPage>
+          </BreadcrumbItem>
 
-    <div className="text-gray-400 text-sm">
-      {product.category?.name}
+        </BreadcrumbList>
+      </Breadcrumb>
+
     </div>
 
-    <CardTitle className="text-lg font-medium line-clamp-1">
-      {product.title}
-    </CardTitle>
+    <div className="max-w-6xl mx-auto flex items-center gap-6">
 
-    {/*  rating */}
-    <div className="flex gap-1 items-center">
-      {[0, 1, 2, 3, 4].map((_, index) => (
-        <Star
-          key={index}
-          size={16}
-          className={
-            index < Math.floor(product.ratingsAverage)
-              ? "text-yellow-500 fill-yellow-500"
-              : "text-yellow-300"
-          }
+      <div className="bg-white p-4 rounded-xl shadow-lg w-[80px] h-[80px] flex items-center justify-center">
+        <Image
+          src={categoryInfo.image}
+          width={60}
+          height={60}
+          alt={categoryInfo.name}
         />
-      ))}
+      </div>
 
-      <span className="text-sm text-gray-500">
-        {product.ratingsAverage} ({product.ratingsQuantity})
-      </span>
+      <div>
+        <h1 className="text-3xl font-bold">
+          {categoryInfo.name}
+        </h1>
+        <p className="text-sm opacity-90">
+          Browse products in {categoryInfo.name}
+        </p>
+      </div>
+
+    </div>
+  </div>
+)}   
+        {/* grid */}
+{products.length > 0 ? (
+  <div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    
+    {products.map((product) => (
+      <div key={product._id}>
+        <Link href={`/products/${product._id}`}>
+          <Card className="relative cursor-pointer m-auto">
+
+            <Image
+              src={product.imageCover}
+              width={1000}
+              height={1000}
+              className="w-full h-[190px] object-contain"
+              alt="product"
+            />
+
+            <div className="absolute top-3 right-3 flex flex-col gap-2">
+              <WishlistButton id={product._id} />
+            </div>
+
+            <CardHeader className="space-y-1">
+              <div className="text-gray-400 text-sm">
+                {product.category?.name}
+              </div>
+
+              <CardTitle className="text-lg font-medium line-clamp-1">
+                {product.title}
+              </CardTitle>
+            </CardHeader>
+
+            <CardContent className="flex items-center justify-between">
+              <p className="text-lg font-semibold">
+                {product.price} EGP
+              </p>
+            </CardContent>
+
+          </Card>
+        </Link>
+      </div>
+    ))}
+
+  </div>
+) : (
+  <div className="flex flex-col items-center justify-center py-20 text-center">
+    
+    <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+      <Box />
     </div>
 
-  </CardHeader>
+    <h2 className="text-xl font-semibold mb-2">
+      No Products Found
+    </h2>
 
-  {/* price */}
-  <CardContent className="flex items-center justify-between">
-
-    <p className="text-lg font-semibold">
-      {product.price} EGP
+    <p className="text-gray-500 mb-6">
+      No products match your current filters.
     </p>
 
-    <button className="flex h-10 w-10 items-center justify-center rounded-full bg-green-700 text-white hover:bg-green-600">
-      <Plus />
-    </button>
+    <Link href="/products">
+      <button className="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-500">
+        View All Products
+      </button>
+    </Link>
 
-  </CardContent>
-
-</Card>
-</Link>
-
-    </div>
-  ))}
-
+  </div>
+)}
 </div>
-      </div>
     </main>
   );
 }

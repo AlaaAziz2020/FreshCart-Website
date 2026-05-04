@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState,useEffect } from "react";
+import React, { useState,useEffect, useContext } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import freshcart from "@/components/ui/freshcart-logo.svg";
@@ -9,7 +9,7 @@ import searchicon from "@/components/ui/Search-icon.svg";
 // import logout from "@/components/ui/logout-icon.svg"
 import supporticon from "@/components/ui/support-icon.svg"
 import { ShoppingCart, UserRound, Menu, X, Heart,User } from "lucide-react";
-// import { Badge } from "@/components/ui/badge";
+ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -21,9 +21,16 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useSession } from "next-auth/react";
 
+import { CartContext } from "@/provider/cart.provider";
+import { Spinner } from "../ui/spinner";
+import { categoryI } from "@/types/category.type";
+
+
 export default  function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [categories, setCategories] = useState([]);
+const [categories, setCategories] = useState<categoryI[]>([]);
+  const {noOfCartItems , isLoading} = useContext(CartContext)
+ 
 
   useEffect(() => {
   fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/categories`)
@@ -59,7 +66,7 @@ const {data : session , status} =useSession();
           </div>
           <div className="hidden md:flex items-center gap-4 pt-2 text-gray-700 font-medium">
 
-  <Link href="/home" className="hover:text-green-600">Home</Link>
+  <Link href="/" className="hover:text-green-600">Home</Link>
 
   <Link href="/products" className="hover:text-green-600">Shop</Link>
 
@@ -79,14 +86,16 @@ const {data : session , status} =useSession();
 <DropdownMenuLabel  className="text-gray-500 text-sm">
  <Link href="/categories"> All Categories</Link>
 </DropdownMenuLabel>
-    <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
+
+    {/* <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer">
        <Link href="/categories">
 
   Electronics
   </Link>
-</DropdownMenuItem>
+</DropdownMenuItem> */}
 
-<DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer w-64">
+
+{/* <DropdownMenuItem className="hover:bg-green-50 rounded-md cursor-pointer w-64">
          <Link href="/categories">
 
   Women's Fashion
@@ -106,7 +115,17 @@ const {data : session , status} =useSession();
 
   Beauty & Health
   </Link>
-</DropdownMenuItem>
+</DropdownMenuItem> */}
+{categories.map((cat) => (
+  <DropdownMenuItem
+    key={cat._id}
+    className="hover:bg-green-50 rounded-md cursor-pointer"
+  >
+    <Link href={`/products?category=${cat._id}`} className="w-full">
+      {cat.name}
+    </Link>
+  </DropdownMenuItem>
+))}
     </DropdownMenuGroup>
   </DropdownMenuContent>
 </DropdownMenu>
@@ -138,10 +157,18 @@ const {data : session , status} =useSession();
 
 </Link>
 
-  <Link href="/cart" className="relative">
-    <ShoppingCart className="cursor-pointer w-6 text-gray-600" />
+              {session && ( <>
+                            <Link href="/cart" className="cursor-pointer relative ">
+  <ShoppingCart />
 
-  </Link>
+  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
+      { isLoading? <Spinner/> : noOfCartItems} 
+
+   
+  </Badge>
+  
+</Link>
+</>)}
 
   {/* Sign in */}
   <button className="hidden md:flex justify-center gap-1  bg-green-600 text-white font-bold h-11 pt-2  pb-3  w-30  rounded-full cursor-pointer">
@@ -204,7 +231,7 @@ const {data : session , status} =useSession();
 
             {/* LINKS */}
             <div className="flex flex-col gap-5 text-lg">
-              <Link href="/home">Home</Link>
+              <Link href="/">Home</Link>
               <Link href="/shop">Shop</Link>
               <Link href="/categories">Categories</Link>
               <Link href="/brands">Brands</Link>
@@ -218,9 +245,24 @@ const {data : session , status} =useSession();
                 <Heart /> Wishlist
               </Link>
 
-              <Link href="/cart" className="flex items-center gap-2">
+              {/* <Link href="/cart" className="flex items-center gap-2">
                 <ShoppingCart /> Cart
-              </Link>
+              </Link> */}
+              {session && ( <>
+                            <Link href="/cart" className="cursor-pointer relative ">
+  <ShoppingCart />
+
+  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
+      { isLoading? <Spinner/> : noOfCartItems} 
+
+   
+  </Badge>
+  
+</Link>
+
+</>)}
+              
+
             </div>
 
             <hr />

@@ -26,11 +26,15 @@ export const authOptions: NextAuthOptions = {
         const data = await res.json();
         console.log(data);
         if (data.message == "success") {
-            const decodedToken = jwtDecode(data.token);
+            type DecodedToken = {
+    id: string;
+  };
+            // const decodedToken = jwtDecode(data.token);
+            const decodedToken = jwtDecode<DecodedToken>(data.token); 
             console.log(decodedToken,"decoded token");
   return {
-    id:decodedToken.id,
-    user:data.user,
+    id: decodedToken.id,
+    user: data.user,
     token: data.token,
   };
 } else {
@@ -54,7 +58,7 @@ callbacks: {
   async session({ session, token }) {
     if (token) {
       session.user = token.user;
-        session.token = token.token; 
+        session.token = token.token as string;
     }
     return session;
   },

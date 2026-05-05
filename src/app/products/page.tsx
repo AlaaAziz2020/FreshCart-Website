@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import { productI } from "@/types/product.type";
 import Link from "next/link";

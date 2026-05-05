@@ -73,9 +73,10 @@ const {data : session , status} =useSession();
   {/* <Link href="/categories" className="flex items-center gap-1 cursor-pointer hover:text-green-600">
     Categories
   </Link> */}
-  {session && <>
+   {/* {session && <>
   <p>{`Welcome ${session.user?.name}`}</p>
   </>}
+  */}
   <DropdownMenu>
   <DropdownMenuTrigger 
     className="hover:text-green-600 cursor-pointer">

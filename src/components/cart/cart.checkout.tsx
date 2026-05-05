@@ -182,12 +182,18 @@ Please fill this fom inorder to checkout
           
           </Button>
           </form>
-          <DialogFooter>
+          {/* <DialogFooter>
             <DialogClose >
               <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button type="submit">Save changes</Button>
-          </DialogFooter>
+          </DialogFooter> */}
+          <DialogFooter>
+  <DialogClose>
+    <Button variant="outline">Cancel</Button>
+  </DialogClose>
+</DialogFooter>
+
         </DialogContent>
     </Dialog>
     </>

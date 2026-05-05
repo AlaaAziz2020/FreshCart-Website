@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw, Box  } from "lucide-react";
-import WishlistButton from "@/components/Wishlistbutton/page";
 import { addProductToCart } from "@/actions/cart.action";
 import {
   Breadcrumb,
@@ -18,6 +17,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import AddToWishlistBtn from "../wishlist/AddToWishlistBtn";
 
 export default async function Products({
     searchParams,
@@ -196,9 +196,26 @@ if (category) {
               alt="product"
             />
 
-            <div className="absolute top-3 right-3 flex flex-col gap-2">
+            {/* <div className="absolute top-3 right-3 flex flex-col gap-2">
               <WishlistButton id={product._id} />
-            </div>
+            </div> */}
+            <div className="absolute top-3 right-3 flex flex-col gap-2">
+
+  <AddToWishlistBtn prodId={product._id} />
+    {/* <div className="bg-white rounded-full p-2 shadow cursor-pointer">
+    <Heart className="text-gray-600 hover:text-red-500" size={18} />
+  </div> */}
+
+
+  <div className="bg-white rounded-full p-2 shadow cursor-pointer">
+    <RefreshCw className="text-gray-600 hover:text-green-500" size={18} />
+  </div>
+
+  <div className="bg-white rounded-full p-2 shadow cursor-pointer">
+    <Eye className="text-gray-600 hover:text-green-500" size={18} />
+  </div>
+
+</div>
 
             <CardHeader className="space-y-1">
               <div className="text-gray-400 text-sm">

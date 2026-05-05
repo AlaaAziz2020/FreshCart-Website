@@ -9,7 +9,9 @@ const token = await getUserToken();
     throw new Error("You Are Not AUthorized To Do This Action");
   }
  
-  const response = await fetch("https://ecommerce.routemisr.com/api/v1/cart", {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/cart`,
+      // ("https://ecommerce.routemisr.com/api/v1/cart", 
+    {
     method: "POST",
     body: JSON.stringify({ productId }),
     headers: {
@@ -28,7 +30,7 @@ const token = await getUserToken();
     throw new Error("Unauthenticated User");
   }
 
-  const response = await fetch("https://ecommerce.routemisr.com/api/v2/cart", {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/cart`, {
     method: "GET",
     headers: {
       token: token,
@@ -46,7 +48,7 @@ const token = await getUserToken();
     throw new Error("Unauthenticated User");
   }
 
-  const response = await fetch(`https://ecommerce.routemisr.com/api/v1/cart/${productId}`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/cart/${productId}`, {
     method: "DELETE",
     headers: {
       token: token,
@@ -64,7 +66,7 @@ const token = await getUserToken();
     throw new Error("Unauthenticated User");
   }
 
-  const response = await fetch(`https://ecommerce.routemisr.com/api/v1/cart/${productId}`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/cart/${productId}`, {
     method: "PUT",
     body: JSON.stringify({ count } ),
     headers: {
@@ -84,7 +86,7 @@ const token = await getUserToken();
     throw new Error("Unauthenticated User");
   }
 
-  const response = await fetch("https://ecommerce.routemisr.com/api/v1/cart", {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/cart`, {
     method: "DELETE",
     headers: {
       token: token,

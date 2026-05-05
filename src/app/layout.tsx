@@ -7,6 +7,7 @@ import Uppernav from "@/components/commons/uppernav";
 import { Toaster } from "sonner";
 import AuthProvider from "@/provider/auth.provider";
 import CartContextProvider from "@/provider/cart.provider";
+import OrdersProvider from "@/provider/orders.provider";
 
 const exo = Exo({
   subsets: ["latin"],
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${exo.className} antialiased`}>
         <AuthProvider>
+           <OrdersProvider>
           <CartContextProvider>
         <Uppernav/>
         <Navbar />
@@ -37,6 +39,7 @@ export default function RootLayout({
         <Toaster position="top-center" richColors/>
         <Footer />
         </CartContextProvider>
+       </OrdersProvider>
         </AuthProvider>
       </body>
     </html>

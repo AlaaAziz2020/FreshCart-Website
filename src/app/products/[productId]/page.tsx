@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { addProductToCart } from "@/actions/cart.action";
 import AddToCartBtn from "@/components/cart/AddToCartBtn";
+import Reviews from "@/app/reviews/page";
 
 
 export default async function ProductDetails({
@@ -157,7 +158,10 @@ export default async function ProductDetails({
                         </div>
           
                 </Card>
-    {/*cart*/}
+            
+    {/*card*/}
+    <Reviews productId={product._id}/>
+   
 
   </div>
   </main>

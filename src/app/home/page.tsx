@@ -23,7 +23,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
-import CatSection from '../catsection/page'
+import Catsection from '../catsection/page'
+import Categories from '@/app/categories/page'
 
 export default function Home() {
   return (
@@ -211,7 +212,8 @@ export default function Home() {
       </div>
       {/* cards */ }
       {/* cat section */}
-      <CatSection/>
+      <Catsection/> 
+      {/* <Categories/> */}
       {/* cat section */}
 
     </>

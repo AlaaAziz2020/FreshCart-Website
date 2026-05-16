@@ -13,6 +13,7 @@ export default function Categories() {
     fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/categories`)
       .then((res) => res.json())
       .then((data) => {
+        console.log(data);
         setCategories(data.data);
         setLoading(false);
       });

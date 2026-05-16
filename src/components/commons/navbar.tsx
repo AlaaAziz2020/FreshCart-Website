@@ -205,10 +205,9 @@ const {data : session , status} =useSession();
           ></div>
 
           {/* MENU */}
-          <div className="absolute left-0 top-0 h-full w-[320px] bg-black p-4 flex flex-col gap-6">
-
-            {/* HEADER */}
-            <div className="flex justify-between items-center bg-black">
+          {/* <div className="absolute left-0 top-0 h-full w-[320px] bg-black p-4 flex flex-col gap-6"> */}
+<div className="absolute right-0 top-0 h-full w-[320px] bg-white p-4 flex flex-col gap-6 overflow-y-auto">
+              <div className="flex justify-between items-center ">
               <Image src={freshcart} alt="logo" width={120} />
               <button onClick={() => setIsOpen(false)}>
                 <X />
@@ -233,7 +232,7 @@ const {data : session , status} =useSession();
             {/* LINKS */}
             <div className="flex flex-col gap-5 text-lg">
               <Link href="/">Home</Link>
-              <Link href="/shop">Shop</Link>
+              <Link href="/products">Shop</Link>
               <Link href="/categories">Categories</Link>
               <Link href="/brands">Brands</Link>
             </div>
@@ -241,7 +240,7 @@ const {data : session , status} =useSession();
             <hr />
 
             {/* WISHLIST + CART */}
-            <div className="flex flex-col justify-between gap-30">
+            <div className="flex flex-col  gap-6">
               <Link href="/wishlist" className="flex items-center  gap-5 ">
                 <Heart /> Wishlist
               </Link>

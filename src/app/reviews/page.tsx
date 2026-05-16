@@ -166,9 +166,9 @@ async function handleUpdate() {
     {/*  Edit */}
 <button
   onClick={() => {
-    setComment(rev.review);
-    setRating(rev.rating);
+ 
     setEditReview(rev._id);
+    displayReviews();
   }}
   className="flex bg-blue-500 text-black px-3 py-1 rounded border border-black cursor-pointer"
 >

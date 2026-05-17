@@ -5,7 +5,13 @@ import shippingicon from "@/components/ui/blueicon-icon.svg"
 import paymentcard from "@/components/ui/payment-card.svg"
 import returnscard from "@/components/ui/returns-card.svg"
 import supportcard from "@/components/ui/support-card.svg"
-import { Van} from "lucide-react";
+import { Apple, ArrowRight, LayoutGrid, Leaf, Mail, Play, Star, TabletSmartphone, Tag, Van} from "lucide-react";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -25,10 +31,14 @@ import {
 } from "@/components/ui/carousel"
 import Catsection from '../catsection/page'
 import Categories from '@/app/categories/page'
+import ProductsSection from '../productssection/page'
+import Link from 'next/link'
+
+
 
 export default function Home() {
   return (
-    <>
+    <div>
     {/*Slider */}
    <Carousel className="w-full mt-3 ">
     <CarouselContent className=''>
@@ -37,16 +47,17 @@ export default function Home() {
             <div className="relative w-full h-[400px] ">
               <Image
                   src={homebanner}
-                  alt="banner"
+                   alt="banner"
                   fill
                   className="object-cover"
                   priority
                 />
                 
-               <div className=" absolute inset-0 bg-green-500/70 flex items-center">
+               <div className=" absolute inset-0  flex items-center">
                   <div className="container px-15 text-white">
 
                     <h1 className="banner-text text-sm md:text-3xl font-bold mb-4 leading-tight">
+                    
                       Fresh Products Delivered <br />
                       to your Door
                     </h1>
@@ -213,9 +224,178 @@ export default function Home() {
       {/* cards */ }
       {/* cat section */}
       <Catsection/> 
+     
       {/* <Categories/> */}
       {/* cat section */}
+    {/* products */}
+<ProductsSection />
+{/*newsettler section */}
+ <div className="container mx-auto px-6 py-16">
 
-    </>
+  <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+    {/* left */}
+<div className="lg:col-span-3 bg-linear-to-br from-green-50  rounded-3xl p-8 lg:p-12 relative overflow-hidden border border-emerald-100">
+      <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+
+      <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+
+      <div className="relative z-10">
+      
+<div className="flex items-center gap-4 mb-6">
+
+  <span className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-200">
+    <Mail className="w-6 h-6 text-white" />
+  </span>
+
+  <div>
+    <p className="text-xs font-semibold text-emerald-600 uppercase ">
+      Newsletter
+    </p>
+
+    <p className="text-gray-500 text-xs">
+      50,000+ subscribers
+    </p>
+  </div>
+
+</div>
+
+     <div>
+      <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 ">Get the Freshest Updates
+        <span className="text-emerald-600"> Delivered Free</span>
+        </h2>
+        <p className="text-gray-600 mt-1 text-lg mb-4 pt-2 ">Weekly recipes, seasonal offers & exclusive member perks.</p>
+     </div>
+
+     <div className="flex flex-wrap gap-3">
+      <div className="flex items-center gap-2.5 bg-white/80  border border-emerald-100 px-4 py-2.5 rounded-full shadow-sm">
+      <div className="w-7 h-8  bg-green-100 rounded-full flex items-center justify-center">
+        <Leaf className='text-green-800 p-1'/>
+           </div>
+         
+           <span className="text-xs font-medium text-gray-700">Fresh Picks Weekly</span>
+             
+           </div>
+           <div className="flex items-center gap-2 bg-white/80  border border-emerald-100 px-6  rounded-full shadow-sm">
+           <div className="w-7 h-7 bg-green-100 rounded-full flex items-center justify-center">
+                  <Van className='text-green-800 p-1'/>
+            </div>
+            <span className="text-xs font-medium text-gray-700">Free Delivery Codes</span>
+            </div>
+            <div className="flex items-center gap-2.5 bg-white/80 backdrop-blur-sm border border-emerald-100 px-4 py-2.5 rounded-full shadow-sm">
+            <div className="w-7 h-7 bg-green-100 rounded-full flex items-center justify-center">
+      <Tag className='text-green-800 p-1'/>
+     </div>
+     <span className="text-xs font-medium text-gray-700">Members-Only Deals</span>
+     </div>
+       <Field>
+        <div className='flex gap-5'>
+   <Input className='py-6 bg-white border-2 border-gray-300 px-8 pl-4 rounded-xl' 
+        id="input-field-username"
+        type="text"
+        placeholder="you@example.com"
+      />
+      <button type="submit" 
+      className="flex items-center  text-sm justify-center  px-5 py-4 rounded-2xl font-semibold transition-all duration-300 shadow-lg bg-linear-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-500/30 hover:shadow-emerald-500/40 hover:scale-[1.02] cursor-pointer" >
+        <span className='px-3'>
+          Subscribe  
+        </span>
+       <ArrowRight className='mx-1 w-4'/>
+      </button>
+        </div>
+   
+      <FieldDescription className='flex gap-3'>
+ <span className='pt-1 text-gray-500 text-xs'>✨ Unsubscribe anytime. No spam, ever.</span>
+ 
+</FieldDescription>
+
+    </Field>
+     </div>
+
+      </div>
+
+    </div>
+
+    {/* RIGHT */}
+    <div className="lg:col-span-2 bg-gray-900 rounded-3xl p-8 text-white relative overflow-hidden">
+
+      <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/20 rounded-full blur-3xl"></div>
+
+      <div className="relative space-y-6">
+        <span className="bg-emerald-500/20 text-emerald-400 border-2 border-emerald-500/20 px-5 py-2 rounded-full text-xs font-semibold  mb-5">
+          📱 MOBILE APP
+        </span>
+     
+
+        <h3 className="text-2xl font-bold mb-4 pt-6">
+          Shop Faster on Our App
+        </h3>
+
+        <p className="text-gray-400 text-sm mb-8">
+          Get app-exclusive deals & 15% off your first order.
+        </p>
+
+        <div className="space-y-4 ">
+
+          <Link
+            href="#"
+            className="flex items-center gap-4 bg-white/10 hover:bg-white/15 transition p-4 w-full rounded-2xl"
+          >
+            <div className='flex gap-3'>
+                     <div className='mt-2 '>
+                <Apple className="text-white fill-white w-5" />
+              </div>
+              <div className=''>
+         
+   <p className="text-[10px] text-gray-400 uppercase ">
+                Download on
+              </p>
+
+              <h4 className="text-sm font-semibold">
+                App Store
+              </h4>
+              </div>
+           
+            </div>
+          </Link>
+
+          <Link
+            href="#"
+            className="flex items-center gap-4 bg-white/10 hover:bg-white/15 transition p-4 rounded-2xl"
+          >
+                                 <div className='mt-2 '>
+
+            <Play />
+            </div>
+            <div>
+
+              <p className="text-xs text-gray-400">
+                Get it on
+              </p>
+
+              <h4 className="font-semibold">
+                Google Play
+              </h4>
+            </div>
+           
+          </Link>
+   
+ <div className="flex items-center gap-2 pt-2 text-sm">
+              <span className="text-yellow-400">
+                <Star className="fill-yellow-600 w-3" /></span>
+            <span className="text-gray-400">4.9 • 100K+ downloads</span>
+            </div>
+        </div>
+        </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
   )
 }

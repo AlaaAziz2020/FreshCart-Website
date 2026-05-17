@@ -239,7 +239,7 @@ const {data : session , status} =useSession();
 
             <hr />
 
-            {/* WISHLIST + CART */}
+            {/* wishlist + cart*/}
             <div className="flex flex-col  gap-6">
               <Link href="/wishlist" className="flex items-center  gap-5 ">
                 <Heart /> Wishlist

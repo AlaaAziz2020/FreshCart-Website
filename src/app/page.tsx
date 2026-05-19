@@ -5,7 +5,12 @@ import shippingicon from "@/components/ui/blueicon-icon.svg"
 import paymentcard from "@/components/ui/payment-card.svg"
 import returnscard from "@/components/ui/returns-card.svg"
 import supportcard from "@/components/ui/support-card.svg"
-import { Apple, ArrowRight, Leaf, Mail, Play, Star, Tag, Van} from "lucide-react";
+import greenshipping from "@/components/ui/green-shipping.svg"
+import greenreturn from "@/components/ui/green-return.svg"
+import greensecure from "@/components/ui/green-secure.svg"
+import greensupport from "@/components/ui/green-support.svg"
+
+import { Apple, ArrowRight, Leaf, Mail, MapPin, Phone, Play, Star, Tag, Van} from "lucide-react";
 
 import { Button } from "@/components/ui/button"
 import {
@@ -162,7 +167,7 @@ export default function Home() {
       <h3 className="text-sm text-gray-800 font-semibold leading-none">
        Easy Returns
       </h3>
-      <p className="text-gray-500 text-xs leading-none">
+      <p className="text-gray-500 text-xs leading-none pt-1">
         On orders over 500 EGP
       </p>
     </div>
@@ -187,11 +192,12 @@ export default function Home() {
     <div className="flex flex-col gap-1 pt-1">
 
       <h3 className="text-sm font-semibold leading-none text-gray-800">
-        Free Shipping
+       24/7 Support
       </h3>
 
       <p className="text-gray-500 text-xs leading-none">
-        On orders over 500 EGP
+        Dedicated support team
+
       </p>
 
     </div>
@@ -394,134 +400,10 @@ export default function Home() {
           </div>
         
       {/* cat section */}
-          {/* last cards */}
-      <div className='home-cards  py-8  bg-emerald-50'>
-        <div className='container mx-auto px-8 '>
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 transition-transform duration-400">
-          {/*col 1 */}
- <div >
-<Card className="bg-emerald-50 p-4 rounded-xl shadow-sm hover:shadow-md transition">
-        <CardHeader className='flex flex-col '>
-        {/* <Van className="text-blue-600" /> */}
-      <div className="flex flex-nowrap gap-3">
-        <span className='bg-blue-50 rounded-full p-3'>
-        <Image className='w-6' src={shippingicon}  alt="" />
-        </span>
-    <div className="flex flex-col gap-2 pt-2">
 
-      <h3 className="text-sm  font-semibold leading-none">
-        Free Shipping
-      </h3>
-      <p className="text-gray-500 text-xs leading-none">
-        On orders over 500 EGP
-      </p>
+    
 
-    </div>
-    </div>
-        <CardDescription>
-          {/* This card uses the small size variant. */}
-        </CardDescription>
-      </CardHeader>
-
-    </Card>
-    </div>
-            {/*col 1 */}
-        {/*col 2 */}
-<div className="w-full">
-  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition">
-      <CardHeader className='flex flex-col  '>
-        {/* <Van className="text-blue-600" /> */}
-      <div className="flex flex-nowrap gap-3">
-        <span className='bg-emerald-50 rounded-full p-3'>
-        <Image className='w-6' src={paymentcard}  alt="" />
-        </span>
-    <div className="flex flex-col gap-1 pt-1">
-
-      <h3 className="text-sm text-gray-800 font-semibold leading-none">
-        Secure Payment
-      </h3>
-
-      <p className="text-gray-500 text-xs leading-none">
-        100% secure transactions
-      </p>
-
-    </div>
-    </div>
-      
-
-        <CardDescription>
-          {/* This card uses the small size variant. */}
-        </CardDescription>
-      </CardHeader>
-
-    </Card>
-    </div>
-        {/*col 2 */}
-                {/*col 3 */}
-<div className="w-full">
-  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition">
-      <CardHeader className='flex flex-col  '>
-        {/* <Van className="text-blue-600" /> */}
-      <div className="flex flex-nowrap gap-3">
-        <span className='bg-orange-50 rounded-full p-3'>
-        <Image className='w-6' src={returnscard}  alt="" />
-        </span>
-
-    <div className="flex flex-col gap-1 pt-1">
-
-      <h3 className="text-sm text-gray-800 font-semibold leading-none">
-       Easy Returns
-      </h3>
-      <p className="text-gray-500 text-xs leading-none">
-        On orders over 500 EGP
-      </p>
-    </div>
-    </div>
-        <CardDescription>
-          {/* This card uses the small size variant. */}
-        </CardDescription>
-      </CardHeader>
-
-    </Card>
-    </div>
-            {/*col 3 */}
-            {/*col 4 */}
-<div className="w-full">
-  <Card className="p-4 rounded-xl shadow-sm hover:shadow-md transition ">
-      <CardHeader className='flex flex-col  '>
-        {/* <Van className="text-blue-600" /> */}
-      <div className="flex flex-nowrap gap-3">
-        <span className='bg-purple-50 rounded-full p-3'>
-        <Image className='w-6' src={supportcard}  alt="" />
-        </span>
-    <div className="flex flex-col gap-1 pt-1 bg-primary-50">
-
-      <h3 className="text-sm font-semibold leading-none text-gray-800">
-        Free Shipping
-      </h3>1
-
-      <p className="text-gray-500 text-xs leading-none">
-        On orders over 500 EGP
-      </p>
-
-    </div>
-    </div>
-      
-
-        <CardDescription>
-          {/* This card uses the small size variant. */}
-        </CardDescription>
-      </CardHeader>
-
-    </Card>
-    </div>
-                {/*col 4 */}
-
-</div>
-
-        </div>
-      </div>
-      {/* last cards */ }
+ 
 
     </>
   )

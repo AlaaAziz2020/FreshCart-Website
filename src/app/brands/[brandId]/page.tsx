@@ -85,7 +85,7 @@ export default async function BrandDetails({
           {/* Content */}
           <div className="flex items-center gap-6">
 
-            {/* ✅ Image */}
+            {/*  Image */}
             <div className=" p-4 rounded-xl shadow-lg">
               {/* <Image
                 src={imageUrl}

@@ -42,8 +42,10 @@ const {data : session , status} =useSession();
   return (
     <>
     {/*navbar*/}
-      <nav className="bg-white border-t pt-1  px-5">
-        <div className="container flex items-center gap-6 justify-between ">
+<div className="fixed top-0 left-0 w-full z-50 bg-white">
+
+   
+<nav className="bg-white border-t pt-1 px-5 fixed top-[60px] left-0 w-full z-50 shadow-sm">        <div className="container flex items-center gap-6 justify-between p-5 border-b-amber-50 ">
 
           {/* logo */}
           <Link href="/" className="flex items-center gap-5 pl-5">
@@ -286,7 +288,9 @@ const {data : session , status} =useSession();
 
           </div>
         </div>
+        
       )}
+       </div>
     </>
   );
 }

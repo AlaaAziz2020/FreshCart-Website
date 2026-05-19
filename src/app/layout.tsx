@@ -8,6 +8,7 @@ import { Toaster } from "sonner";
 import AuthProvider from "@/provider/auth.provider";
 import CartContextProvider from "@/provider/cart.provider";
 import OrdersProvider from "@/provider/orders.provider";
+import CardsInfo from "./cardsinfo/page";
 
 const exo = Exo({
   subsets: ["latin"],
@@ -35,7 +36,7 @@ export default function RootLayout({
         <div className="">
             {children}
         </div>
-       
+          <CardsInfo/>
         <Toaster position="top-center" richColors/>
         <Footer />
         </CartContextProvider>

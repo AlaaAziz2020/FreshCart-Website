@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 import Image from "next/image";
+import { Tag } from "lucide-react";
 
 type SubCategory = {
   _id: string;
@@ -63,63 +64,64 @@ export default function CategoryDetails({
 
   return (
     <main>
-      <div className="bg-gradient-to-r from-green-500 to-green-400 py-10 text-white">
-        <div className="container mx-auto max-w-5xl">
-          <Breadcrumb className="mb-4">
-            <BreadcrumbList>
+      <div className="bg-gradient-to-r from-green-500 to-green-400 py-16 text-white">
+<div className="container mx-auto max-w-7xl">
+            <Breadcrumb className="mb-4">
+            <BreadcrumbList className="text-white/80">
               <BreadcrumbItem>
                 <BreadcrumbLink>
                   <Link href="/">Home</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
 
-              <BreadcrumbSeparator />
-
+<BreadcrumbSeparator className="text-white">
+  /
+</BreadcrumbSeparator>
               <BreadcrumbItem>
                 <BreadcrumbLink>
                   <Link href="/categories">Categories</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
 
-              <BreadcrumbSeparator />
-
+<BreadcrumbSeparator className="text-white">
+  /
+</BreadcrumbSeparator>
               <BreadcrumbItem>
                 <BreadcrumbPage>{category?.name}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
-          <div className="flex items-center gap-4">
-            {category?.image && (
-              <Image
-                src={category.image}
-                width={60}
-                height={60}
-                alt={category.name}
-                className="rounded-lg bg-white p-1"
-              />
-            )}
+             <div className="flex items-center gap-6">
 
-            <div>
-              <h1 className="text-3xl font-bold">{category?.name}</h1>
-              <p className="text-sm opacity-80">
-                Choose a subcategory to browse products
-              </p>
-            </div>
-          </div>
+        <div className="bg-white/20  px-2 rounded-xl shadow-lg">
+          <Tag className="w-8 h-12 text-white" />
+        </div>
+
+        <div>
+          <h1 className="text-3xl font-bold">
+            Top Brands
+          </h1>
+
+          <p className="text-md text-white/80 mt-2">
+            Shop from your favorite brands
+          </p>
+        </div>
+
+      </div>
         </div>
       </div>
 
-      <div className="container mx-auto max-w-5xl py-8">
+      <div className="container mx-auto max-w-7xl py-8">
         <h2 className="mb-4 text-xl font-semibold">Subcategories</h2>
 
         {subCategory.length === 0 ? (
           <p className="text-gray-500">No subcategories found.</p>
         ) : (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-8">
             {subCategory.map((sub) => (
 <Link href={`/products?subcategory=${sub._id}`}>
-                <div className="rounded-lg border p-6 text-center shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer bg-white">
+                <div className="rounded-lg border p-6 shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer bg-white">
                   <p className="font-semibold text-gray-700">{sub.name}</p>
                 </div>
               </Link>

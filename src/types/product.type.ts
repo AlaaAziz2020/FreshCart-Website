@@ -16,6 +16,7 @@ export interface productI {
   title: string;
   updatedAt: string;
   _id: string;
+  priceAfterDiscount:number
 }
 
  interface brandI {

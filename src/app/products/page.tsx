@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw, Box  } from "lucide-react";
+import { Plus, Heart, ShoppingCart,Eye, Star ,RefreshCw, Box, Tag  } from "lucide-react";
 import { addProductToCart } from "@/actions/cart.action";
 import {
   Breadcrumb,
@@ -18,6 +18,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import AddToWishlistBtn from "../wishlist/AddToWishlistBtn";
+import AddToCartBtn from "@/components/cart/AddToCartBtn";
 
 export default async function Products({
     searchParams,
@@ -60,95 +61,112 @@ if (category) {
   }
 
   return (
-    <main>
-      <div className="container mx-auto pt-8">
+    <main >
+      <div className="container mx-auto ">
         
         {brandInfo && (
-  <div className="bg-gradient-to-r from-green-500 to-green-400  text-white py-12 px-6 mb-8">
-   <div className="max-w-6xl mx-auto">
+<div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8 ">
+    
+    <div className="max-w-6xl ">
 
- <Breadcrumb className="mb-6">
-  <BreadcrumbList className="text-white/80 text-sm">
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList className="text-white/80 text-sm">
 
-              <BreadcrumbItem>
-                <BreadcrumbLink>
-                  <Link href="/" className="text-gray-100 text-sm hover:text-white hover:font-bold transition-colors">
-                    Home
-                  </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
+          <BreadcrumbItem className="hover:text-white ">
+            <Link href="/">Home</Link>
+          </BreadcrumbItem>
 
-              <BreadcrumbSeparator className="text-white" />
+          <BreadcrumbSeparator className="text-white" >
+             /
+          </BreadcrumbSeparator >
+          <BreadcrumbItem className="hover:text-white ">
+          <Link href="/brands">Brands</Link>
+          </BreadcrumbItem>
 
-              <BreadcrumbItem>
-                <BreadcrumbLink>
-                  <Link href="/brands" className="text-gray-100 text-sm hover:text-white hover:font-bold transition-colors">
-                    Brands
-                  </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
+   <BreadcrumbSeparator className="text-white" >
+             /
+          </BreadcrumbSeparator >
+          <BreadcrumbItem>
+            <BreadcrumbPage className="text-white">
+              {brandInfo.name}
+            </BreadcrumbPage>
+      
+          </BreadcrumbItem>
 
-              <BreadcrumbSeparator className="text-white" />
+        </BreadcrumbList>
+      </Breadcrumb>
+          <div className="flex items-center gap-6">
 
-              <BreadcrumbItem>
-                <BreadcrumbPage className="text-white text-sm font-semibold">
-                  {brandInfo.name}
-                </BreadcrumbPage>
-              </BreadcrumbItem>
+        <div className="bg-white/20  px-2 rounded-xl shadow-lg">
+          <Tag className="w-8 h-12 text-white" />
+        </div>
 
-            </BreadcrumbList>
-          </Breadcrumb>
-          </div>
-    <div className="max-w-6xl mx-auto flex items-center gap-6">
+        <div>
+          <h1 className="text-3xl font-bold">
+            Top Brands
+          </h1>
 
-      <div className="bg-white p-4 rounded-xl shadow-lg flex items-center justify-center w-[80px] h-[80px]">
-      {/* Breadcrumb */}
-        
-  <Image
-    src={brandInfo.image}
-    width={60}
-    height={60}
-    className="object-contain"
-    alt={brandInfo.name}
-  />
-</div>
+          <p className="text-md text-white/80 mt-2">
+            Shop from your favorite brands
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div className="max-w-6xl flex items-center gap-6">
+
+      <div className="bg-white/20 p-4 rounded-xl shadow-lg w-[80px] h-[80px] flex items-center justify-center">
+        <Image
+          src={brandInfo.image}
+          width={60}
+          height={60}
+          alt={brandInfo.name}
+        />
+      </div>
+
       <div>
         <h1 className="text-3xl font-bold">
           {brandInfo.name}
         </h1>
         <p className="text-sm opacity-90">
-          Shop {brandInfo.name} products
+          Browse products in {brandInfo.name}
         </p>
       </div>
 
     </div>
   </div>
+
 )}
 
      {categoryInfo && (
-  <div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8">
+  <div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8 pt-18">
     
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl ">
 
       <Breadcrumb className="mb-6">
         <BreadcrumbList className="text-white/80 text-sm">
 
-          <BreadcrumbItem>
+          <BreadcrumbItem className="hover:text-white ">
             <Link href="/">Home</Link>
           </BreadcrumbItem>
 
-          <BreadcrumbSeparator />
-
-          <BreadcrumbItem>
+          <BreadcrumbSeparator className="text-white" >
+             /
+          </BreadcrumbSeparator >
+          <BreadcrumbItem className="hover:text-white ">
             <Link href="/categories">Categories</Link>
           </BreadcrumbItem>
 
-          <BreadcrumbSeparator />
-
+   <BreadcrumbSeparator className="text-white" >
+             /
+          </BreadcrumbSeparator >
           <BreadcrumbItem>
-            <BreadcrumbPage>
+            <BreadcrumbPage className="text-white">
               {categoryInfo.name}
             </BreadcrumbPage>
+      
           </BreadcrumbItem>
 
         </BreadcrumbList>
@@ -156,9 +174,9 @@ if (category) {
 
     </div>
 
-    <div className="max-w-6xl mx-auto flex items-center gap-6">
+    <div className="max-w-6xl flex items-center gap-6">
 
-      <div className="bg-white p-4 rounded-xl shadow-lg w-[80px] h-[80px] flex items-center justify-center">
+      <div className="bg-white/20 p-4 rounded-xl shadow-lg w-[80px] h-[80px] flex items-center justify-center">
         <Image
           src={categoryInfo.image}
           width={60}
@@ -179,22 +197,89 @@ if (category) {
     </div>
   </div>
 )}   
+{!brandInfo && !categoryInfo && (
+  <div className="bg-gradient-to-r from-green-600 to-green-400 text-white py-14  mb-18">
+
+    <div className="max-w-6xl mx-5">
+
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList className="text-white/80 text-sm">
+
+          <BreadcrumbItem>
+            <Link href="/">Home</Link>
+          </BreadcrumbItem>
+
+                    <BreadcrumbSeparator className="text-white" >
+ /
+
+          </BreadcrumbSeparator >
+
+          <BreadcrumbItem>
+            <BreadcrumbPage className="text-white">
+              All Products
+            </BreadcrumbPage>
+          </BreadcrumbItem>
+
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      <div className="flex items-center gap-6">
+
+        <div className="bg-white/20  px-2 rounded-xl shadow-lg">
+          <Box className="w-8 h-12 text-white" />
+        </div>
+
+        <div>
+          <h1 className="text-3xl font-bold">
+            All Products
+          </h1>
+
+          <p className="text-md text-white/80 mt-2">
+            Explore our complete product collection
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+)}
         {/* grid */}
 {products.length > 0 ? (
-  <div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+  <div className="mx-2 mb-9">
+
+  <div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 px-2 pl-2">
     
     {products.map((product) => (
       <div key={product._id}>
-        <Link href={`/products/${product._id}`}>
-          <Card className="relative cursor-pointer m-auto">
+<Card className="relative rounded-sm border border-gray-200 py-2 overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer ">            
+          <Link href={`/products/${product._id}`}>
 
-            <Image
+  {product.priceAfterDiscount && (
+<div className="absolute top-3 left-5 bg-red-500 text-white text-xs px-2 py-1 rounded-sm font-bold z-10">    
+  -{Math.round(
+     
+    ((product.price - product.priceAfterDiscount) /product.price) *100
+     )}%
+  </div>
+)}
+<div className=" h-[206px] flex items-center justify-center overflow-hidden pt-0">
+  <Image
+    src={product.imageCover}
+    width={300}
+    height={300}
+    className="h-[221px] w-auto object-contain transition duration-300 hover:scale-105"
+    alt="product"
+  />
+</div>
+            {/* <Image
               src={product.imageCover}
               width={1000}
               height={1000}
               className="w-full h-[190px] object-contain"
               alt="product"
-            />
+            /> */}
 
             {/* <div className="absolute top-3 right-3 flex flex-col gap-2">
               <WishlistButton id={product._id} />
@@ -218,27 +303,76 @@ if (category) {
 </div>
 
             <CardHeader className="space-y-1">
-              <div className="text-gray-400 text-sm">
+              <div className="text-green-600 text-sm font-medium">
                 {product.category?.name}
               </div>
-
               <CardTitle className="text-lg font-medium line-clamp-1">
                 {product.title}
               </CardTitle>
-            </CardHeader>
+              <div className="flex items-center gap-1 pt-1">
 
-            <CardContent className="flex items-center justify-between">
-              <p className="text-lg font-semibold">
-                {product.price} EGP
-              </p>
-            </CardContent>
+  {[...Array(5)].map((_, i) => (
+    <Star
+      key={i}
+      size={15}
+      className={`${
+        i < Math.round(product.ratingsAverage)
+          ? "fill-yellow-400 text-yellow-400"
+          : "text-gray-300"
+      }`}
+    />
+  ))}
+
+  <span className="text-xs text-gray-700 ml-1">
+    {product.ratingsAverage} ({product.ratingsQuantity})
+  </span>
+
+</div>
+            </CardHeader>
+            </Link>
+            
+       <CardContent className="flex items-center justify-between mb-2 ">
+
+  <div className="space-y-1">
+    <div className="flex items-center gap-2 ">
+  <span className="text-lg font-bold text-gray-800 ">
+    {product.priceAfterDiscount || product.price} EGP
+  </span>
+
+  {product.priceAfterDiscount && (
+    <span className="text-gray-400 line-through text-lg">
+      {product.price} EGP
+    </span>
+  )}
+</div>
+  </div>
+
+  {/* <button className="w-10 h-10 rounded-full bg-green-600 text-white cursor-pointer flex items-center justify-center hover:bg-green-500 transition">
+    
+    <Plus/>
+    
+  
+  </button> */}
+{/* <button
+  className="w-10 h-10 rounded-full bg-green-600 text-white cursor-pointer 
+  flex items-center justify-center hover:bg-green-500 transition"
+>
+  <Plus size={18} />
+</button> */}
+<AddToCartBtn
+  prodId={product._id}
+  isIcon={true}
+/>
+
+</CardContent>
 
           </Card>
-        </Link>
       </div>
     ))}
 
   </div>
+  </div>
+  
 ) : (
   <div className="flex flex-col items-center justify-center py-20 text-center">
     
@@ -263,6 +397,7 @@ if (category) {
   </div>
 )}
 </div>
+
     </main>
   );
 }

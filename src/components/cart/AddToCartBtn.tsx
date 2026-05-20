@@ -2,17 +2,25 @@
 
 import React, { useContext, useState } from "react";
 import { Button } from "../ui/button";
-import { ShoppingCart } from "lucide-react";
+import { Plus, ShoppingCart } from "lucide-react";
 import { addProductToCart } from "@/actions/cart.action";
 import { toast } from "sonner";
-import { Spinner} from "../ui/spinner";
+import { Spinner } from "../ui/spinner";
 import { useSession } from "next-auth/react";
 import { CartContext } from "@/provider/cart.provider";
 
-export default function AddToCartBtn({ prodId }: { prodId: string }) {
+export default function AddToCartBtn({
+  prodId,
+  isIcon = false,
+}: {
+  prodId: string;
+  isIcon?: boolean;
+}) {
   const [isLoading, setIsLoading] = useState(false);
+
   const { data: session } = useSession();
-  const {getCartData} = useContext(CartContext)
+
+  const { getCartData } = useContext(CartContext);
 
   async function addToCart(productId: string) {
     try {
@@ -26,15 +34,11 @@ export default function AddToCartBtn({ prodId }: { prodId: string }) {
       }
 
       const response = await addProductToCart(productId);
-      console.log(response);
-            console.log("REMOVE RESPONSE:", response);
-
 
       toast.success(response.message);
-      getCartData()
-    
+
+      getCartData();
     } catch (error) {
-      // throw error
       toast.error((error as Error).message);
     } finally {
       setIsLoading(false);
@@ -45,10 +49,22 @@ export default function AddToCartBtn({ prodId }: { prodId: string }) {
     <Button
       disabled={isLoading}
       onClick={() => addToCart(prodId)}
-      className="grow cursor-pointer"
+      className={
+        isIcon
+          ? "w-10 h-10 rounded-full bg-green-600 text-white cursor-pointer flex items-center justify-center hover:bg-green-500 transition p-0"
+          : "grow cursor-pointer"
+      }
     >
-      {isLoading ? <Spinner /> : <ShoppingCart />}
-      Add To Cart
+      {isLoading ? (
+        <Spinner />
+      ) : isIcon ? (
+        <Plus size={18} />
+      ) : (
+        <>
+          <ShoppingCart />
+          Add To Cart
+        </>
+      )}
     </Button>
   );
 }

@@ -30,7 +30,8 @@ export default  function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 const [categories, setCategories] = useState<categoryI[]>([]);
   const {noOfCartItems , isLoading} = useContext(CartContext)
- 
+ const [showFixedNav, setShowFixedNav] = useState(false);
+const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
   fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/categories`)
@@ -39,13 +40,36 @@ const [categories, setCategories] = useState<categoryI[]>([]);
 }, []);
 const {data : session , status} =useSession();
 // console.log(session , status , "session and status") ;
+useEffect(() => {
+  const handleScroll = () => {
+    if (window.scrollY > 80) {
+      setShowFixedNav(true);
+    } else {
+      setShowFixedNav(false);
+    }
+
+    setLastScrollY(window.scrollY);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);  
   return (
     <>
     {/*navbar*/}
-<div className="fixed top-0 left-0 w-full z-50 bg-white">
+<div className=" w-full z-50 bg-white">
 
    
-<nav className="bg-white border-t pt-1 px-5 fixed top-[60px] left-0 w-full z-50 shadow-sm">        <div className="container flex items-center gap-6 justify-between p-5 border-b-amber-50 ">
+{/* <nav className="bg-white border-t px-5 sticky top-0  w-full z-50 shadow-sm">   */}
+  <nav
+  className={`bg-white border-t px-5 w-full z-50 shadow-sm transition-all duration-300 ${
+    showFixedNav
+      ? "fixed top-0 left-0"
+      : "relative"
+  }`}
+>
+     <div className="container flex items-center gap-6 justify-between p-5 border-b-amber-50 ">
 
           {/* logo */}
           <Link href="/" className="flex items-center gap-5 pl-5">
@@ -231,9 +255,9 @@ const {data : session , status} =useSession();
               />
             </div>
 
-            {/* LINKS */}
+            {/* Links */}
             <div className="flex flex-col gap-5 text-lg">
-              <Link href="/">Home</Link>
+              <Link href="/home">Home</Link>
               <Link href="/products">Shop</Link>
               <Link href="/categories">Categories</Link>
               <Link href="/brands">Brands</Link>
@@ -241,7 +265,7 @@ const {data : session , status} =useSession();
 
             <hr />
 
-            {/* wishlist + cart*/}
+            {/* wishlist and cart*/}
             <div className="flex flex-col  gap-6">
               <Link href="/wishlist" className="flex items-center  gap-5 ">
                 <Heart /> Wishlist

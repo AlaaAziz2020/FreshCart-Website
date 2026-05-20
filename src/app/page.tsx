@@ -280,9 +280,10 @@ export default function Home() {
            </div>
            <span className="text-xs font-medium text-gray-700">Members-Only Deals</span>
            </div>
-             <Field>
-              <div className='flex gap-5'>
-         <Input className='py-6 bg-white border-2 border-gray-300 px-8 pl-4 rounded-xl' 
+             <Field className='mt-4'>
+              <div className='flex gap-5 w-full'>
+         <Input className='  py-6 bg-white border-2 border-gray-300 
+         px-8 pl-4 rounded-xl ' 
               id="input-field-username"
               type="text"
               placeholder="you@example.com"
@@ -308,7 +309,7 @@ export default function Home() {
       
           </div>
       
-          {/* RIGHT */}
+          {/* Right */}
           <div className="lg:col-span-2 bg-gray-900 rounded-3xl p-8 text-white relative overflow-hidden">
       
             <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/20 rounded-full blur-3xl"></div>

@@ -12,6 +12,7 @@ import React from 'react'
     import { addProductToCart } from "@/actions/cart.action";
 
     import AddToWishlistBtn from "../wishlist/AddToWishlistBtn";
+import AddToCartBtn from '@/components/cart/AddToCartBtn';
 export default async function ProductsSection() {
 
   const response = await fetch(
@@ -41,14 +42,33 @@ export default async function ProductsSection() {
     
     {products.map((product) => (
       <div key={product._id}>
-        <Link href={`/products/${product._id}`}>
-<Card className="relative cursor-pointer m-auto overflow-hidden border-0 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-2xl">
-            <Image
+<Card className="relative rounded-sm border border-gray-200 py-2 overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer">            
+          <Link href={`/products/${product._id}`}>
+
+  {product.priceAfterDiscount && (
+<div className="absolute top-3 left-5 bg-red-500 text-white text-xs px-2 py-1 rounded-sm font-bold z-10">    
+  -{Math.round(
+     
+    ((product.price - product.priceAfterDiscount) /product.price) *100
+     )}%
+  </div>
+)}
+<div className=" h-[206px] flex items-center justify-center overflow-hidden pt-0">
+  <Image
+    src={product.imageCover}
+    width={300}
+    height={300}
+    className="h-[221px] w-auto object-contain transition duration-300 hover:scale-105"
+    alt="product"
+  />
+</div>
+            {/* <Image
               src={product.imageCover}
               width={1000}
               height={1000}
-className="w-full h-[220px] object-contain p-4 group-hover:scale-105 transition duration-300"              alt="product"
-            />
+              className="w-full h-[190px] object-contain"
+              alt="product"
+            /> */}
 
             {/* <div className="absolute top-3 right-3 flex flex-col gap-2">
               <WishlistButton id={product._id} />
@@ -72,23 +92,70 @@ className="w-full h-[220px] object-contain p-4 group-hover:scale-105 transition 
 </div>
 
             <CardHeader className="space-y-1">
-              <div className="text-gray-400 text-sm">
+              <div className="text-green-600 text-sm font-medium">
                 {product.category?.name}
               </div>
-
               <CardTitle className="text-lg font-medium line-clamp-1">
                 {product.title}
               </CardTitle>
-            </CardHeader>
+              <div className="flex items-center gap-1 pt-1">
 
-            <CardContent className="flex items-center justify-between">
-              <p className="text-lg font-semibold">
-                {product.price} EGP
-              </p>
-            </CardContent>
+  {[...Array(5)].map((_, i) => (
+    <Star
+      key={i}
+      size={15}
+      className={`${
+        i < Math.round(product.ratingsAverage)
+          ? "fill-yellow-400 text-yellow-400"
+          : "text-gray-300"
+      }`}
+    />
+  ))}
+
+  <span className="text-xs text-gray-700 ml-1">
+    {product.ratingsAverage} ({product.ratingsQuantity})
+  </span>
+
+</div>
+            </CardHeader>
+            </Link>
+            
+       <CardContent className="flex items-center justify-between mb-2 ">
+
+  <div className="space-y-1">
+    <div className="flex items-center gap-2 ">
+  <span className="text-lg font-bold text-gray-800 ">
+    {product.priceAfterDiscount || product.price} EGP
+  </span>
+
+  {product.priceAfterDiscount && (
+    <span className="text-gray-400 line-through text-lg">
+      {product.price} EGP
+    </span>
+  )}
+</div>
+  </div>
+
+  {/* <button className="w-10 h-10 rounded-full bg-green-600 text-white cursor-pointer flex items-center justify-center hover:bg-green-500 transition">
+    
+    <Plus/>
+    
+  
+  </button> */}
+{/* <button
+  className="w-10 h-10 rounded-full bg-green-600 text-white cursor-pointer 
+  flex items-center justify-center hover:bg-green-500 transition"
+>
+  <Plus size={18} />
+</button> */}
+<AddToCartBtn
+  prodId={product._id}
+  isIcon={true}
+/>
+
+</CardContent>
 
           </Card>
-        </Link>
       </div>
     ))}
 

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { categoryI } from "@/types/category.type";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { Box, Layers, Tag } from "lucide-react";
+import { Box, Layers, Layers2, Tag } from "lucide-react";
 
 export default function Categories() {
   const [categories, setCategories] = useState<categoryI[]>([]);
@@ -58,8 +58,7 @@ export default function Categories() {
             <Link className="hover:text-white transition-all" href="/">Home</Link>
           </BreadcrumbItem>
 
-                    <BreadcrumbSeparator className="text-white" >/</BreadcrumbSeparator >
-
+                    <BreadcrumbSeparator className="text-white" >/</BreadcrumbSeparator > 
           <BreadcrumbItem>
             <BreadcrumbPage className="text-white font-medium ">
                Categories
@@ -89,16 +88,17 @@ export default function Categories() {
            <div className="flex items-center gap-6">
 
         <div className="bg-white/20  px-2 rounded-xl shadow-lg">
-          <Tag className="w-8 h-12 text-white" />
+          <Layers2 className="w-8 h-12 text-white" />
         </div>
 
         <div>
           <h1 className="text-3xl font-bold">
-            Top Brands
+                All Categories
           </h1>
 
           <p className="text-md text-white/80 mt-2">
-            Shop from your favorite brands
+            Browse our wide range of product categories
+              
           </p>
         </div>
 

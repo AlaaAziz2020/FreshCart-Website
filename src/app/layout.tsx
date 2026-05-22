@@ -9,6 +9,7 @@ import AuthProvider from "@/provider/auth.provider";
 import CartContextProvider from "@/provider/cart.provider";
 import OrdersProvider from "@/provider/orders.provider";
 import CardsInfo from "./cardsinfo/page";
+import WishlistContextProvider from "@/provider/wishlist.provider";
 
 const exo = Exo({
   subsets: ["latin"],
@@ -31,6 +32,7 @@ export default function RootLayout({
         <AuthProvider>
            <OrdersProvider>
           <CartContextProvider>
+            <WishlistContextProvider>
         <Uppernav/>
         <Navbar />
         <div className="">
@@ -39,7 +41,9 @@ export default function RootLayout({
           <CardsInfo/>
         <Toaster position="top-center" richColors/>
         <Footer />
+        </WishlistContextProvider>
         </CartContextProvider>
+        
        </OrdersProvider>
         </AuthProvider>
       </body>

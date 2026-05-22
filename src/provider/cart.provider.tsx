@@ -7,7 +7,7 @@ import React, { createContext, useEffect, useState } from "react";
 
 interface CartContextI {
   noOfCartItems: number;
-  isLoading: boolean,
+  isCartLoading: boolean,
   getCartData:()=> void,
   totalCartPrice:number,
   cartId:number
@@ -15,7 +15,7 @@ interface CartContextI {
 
 export const CartContext = createContext<CartContextI>({
   noOfCartItems: 0,
-  isLoading:false,
+  isCartLoading:false,
   getCartData :()=>{},
   totalCartPrice:0,
   cartId:0
@@ -30,14 +30,14 @@ export default function CartContextProvider({
   children: React.ReactNode;
 }) {
   const [noOfCartItems, setnoOfCartItems] = useState(0);
-  const [isLoading , setIsLoading] = useState(false)
+  const [isCartLoading , setIsCartLoading] = useState(false)
   const [totalCartPrice, setTotalCartPrice] = useState(0);
   const [cartId , setcartId] = useState(0)
 const {data : session , status} = useSession();
 console.log(status);
   async function getCartData() {
     try {
-        setIsLoading(true)
+        setIsCartLoading(true)
       const response: cartI = await getLoggedUserCart();
       console.log(response);
       const totalItems = response.data.products.reduce((acc, counter)=>
@@ -52,7 +52,7 @@ console.log(status);
       console.log(error);
     }
     finally {
-        setIsLoading(false)
+        setIsCartLoading(false)
     }
   }
 
@@ -65,7 +65,7 @@ useEffect(() => {
 
   return (
     <>
-     <CartContext.Provider value={{ noOfCartItems,isLoading , getCartData,totalCartPrice, cartId }}>
+     <CartContext.Provider value={{ noOfCartItems,isCartLoading , getCartData,totalCartPrice, cartId }}>
       {children}
   
     </CartContext.Provider>

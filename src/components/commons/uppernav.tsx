@@ -1,3 +1,4 @@
+"use client"
 import React from "react";
 import { Phone, Mail, User,UserPlus } from "lucide-react";
 import uppercar from "@/components/ui/upper-car.svg"
@@ -8,9 +9,11 @@ import emailicon from "@/components/ui/email-icon.svg"
 import signinicon from "@/components/ui/signin-icon.svg"
 import signupicon from "@/components/ui/signup-icon.svg"
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 
 
 export default function Uppernav() {
+  const { data: session } = useSession();
   return (
     // <div className="  pb-3 pt-4  px-5">
     //   <div className="container flex justify-between items-center">
@@ -116,10 +119,10 @@ export default function Uppernav() {
 
       <div className="flex items-center gap-2 cursor-pointer group ">
         {/* <Image src={signinicon} alt="" /> */}
-      <Link href="/signin">
+      <Link  href="/signin" className="flex ">
           <User className="w-4 text-gray-600 transition group-hover:text-green-600"  />
         <span 
-        className="text-[13px] font-semibold transition group-hover:text-green-500">
+        className="text-[13px] font-semibold transition group-hover:text-green-500 p-1">
           Sign In
         </span>
       </Link>
@@ -127,8 +130,14 @@ export default function Uppernav() {
       </div>
 
       <div className="flex items-center gap-2 cursor-pointer group">
+        {session && <>
+        <p className="text-sm hover:text-green-600"> {`welcome ${session.user?.name}`}</p>
+        </>}
+        </div>
+              <div className="flex items-center gap-2 cursor-pointer group">
+
         {/* <Image src={signupicon} alt="" /> */}
-              <Link href="/signup">
+              <Link href="/signup" className="flex items-center gap-1">
 
         <UserPlus className=" text-[13px] font-semibold transition group-hover:text-green-500 w-4" />
         <span className="text-[13px] font-semibold text-gray-600 whitespace-nowrap group-hover:text-green-500">

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import searchicon from "@/components/ui/Search-icon.svg";
 // import logout from "@/components/ui/logout-icon.svg"
 import supporticon from "@/components/ui/support-icon.svg"
-import { ShoppingCart, UserRound, Menu, X, Heart,User } from "lucide-react";
+import { ShoppingCart, UserRound, Menu, X, Heart,User, CircleUser, ArrowRight, SquareArrowRightExit, PackageOpen, User2, HeartIcon, Book, FileUser } from "lucide-react";
  import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button"
 import {
@@ -17,19 +17,24 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 import { CartContext } from "@/provider/cart.provider";
 import { Spinner } from "../ui/spinner";
 import { categoryI } from "@/types/category.type";
+import { WishlistContext } from "@/provider/wishlist.provider";
 
 
 export default  function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 const [categories, setCategories] = useState<categoryI[]>([]);
-  const {noOfCartItems , isLoading} = useContext(CartContext)
+    const { noOfCartItems,isCartLoading} = useContext(CartContext);
+
+const {noOfWishlistItems,isWishlistLoading} = useContext(WishlistContext);
+
  const [showFixedNav, setShowFixedNav] = useState(false);
 const [lastScrollY, setLastScrollY] = useState(0);
 
@@ -55,7 +60,10 @@ useEffect(() => {
 
   return () => window.removeEventListener("scroll", handleScroll);
 }, []);  
-  return (
+function handleLogout() {
+signOut({callbackUrl:"/signin"})
+} 
+ return (
     <>
     {/*navbar*/}
 <div className=" w-full z-50 bg-white">
@@ -179,23 +187,39 @@ useEffect(() => {
 
       {/* icons */}
 <div className="flex justify-between items-center gap-7 cursor-pointer">
-<Link href="/wishlist">
+{/* <Link href="/wishlist">
   <Heart className="hidden md:block cursor-pointer w-6 text-gray-500" />
 
-</Link>
+</Link> */}
+<div className="relative">
+               
 
-              {session && ( <>
+  <Link href="/wishlist">
+    <Heart className="hidden md:block cursor-pointer w-6 text-gray-500" />
+  </Link>
+ {session && ( <>
+  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2 text-white bg-red-500">
+    {isWishlistLoading ? <Spinner /> : noOfWishlistItems}
+  </Badge>
+
+</>)}
+</div>
+
+
+           
                             <Link href="/cart" className="cursor-pointer relative ">
   <ShoppingCart />
-
-  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
-      { isLoading? <Spinner/> : noOfCartItems} 
+   {session && ( <>
+  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2 bg-green-700 text-white">
+      { isCartLoading? <Spinner/> : noOfCartItems} 
 
    
   </Badge>
-  
+
+  </>)}
 </Link>
-</>)}
+
+
 
   {/* Sign in */}
   <button className="hidden md:flex justify-center gap-1  bg-green-600 text-white font-bold h-11 pt-2  pb-3  w-30  rounded-full cursor-pointer">
@@ -205,7 +229,139 @@ useEffect(() => {
     <span className="text-sm pt-1">Sign In</span>
      </Link>
   </button>
+<DropdownMenu>
+  <DropdownMenuTrigger>
+    <CircleUser className="cursor-pointer w-7 h-10 text-gray-700 relative" />
+  </DropdownMenuTrigger>
 
+  {/* <DropdownMenuContent className="w-40 h-40 text-sm text-gray-600">
+
+    <DropdownMenuGroup>
+
+      <DropdownMenuLabel className="">
+         <Link href="#"
+          className="flex items-center gap-3  text-sm text-gray-400 hover:text-green-600 hover:bg-green-50 transition-colors" >
+            <User2 className="w-4"/>
+              My Profile
+            </Link>
+      </DropdownMenuLabel>
+
+     {session ? (
+        <>
+          <DropdownMenuItem className="">
+            <Link className=" flex items-center gap-3  hover:text-green-500  text-md text-gray-400 hover:bg-green-50" href="/orders">
+            <PackageOpen/> 
+              My Orders
+            </Link>
+          </DropdownMenuItem>
+            <DropdownMenuItem >
+            <Link className="flex items-center gap-3" href="/wishlist">
+            <HeartIcon/>
+              My Wishlist
+            </Link>
+          </DropdownMenuItem>
+              <DropdownMenuItem >
+            <Link className="flex items-center gap-3" href="/checkout">
+            <FileUser />
+              Addresses
+            </Link>
+          </DropdownMenuItem>
+ <DropdownMenuSeparator></DropdownMenuSeparator>
+          <DropdownMenuItem className="text-red-500">
+          <SquareArrowRightExit />
+            Signout
+          </DropdownMenuItem>
+        </>
+      ) : (
+        <>
+          <Link href="/signin">
+            <DropdownMenuItem>
+              Login
+            </DropdownMenuItem>
+          </Link>
+
+          <Link href="/signup">
+            <DropdownMenuItem>
+              Register
+            </DropdownMenuItem>
+          </Link>
+        </>
+      )}
+
+    </DropdownMenuGroup>
+
+  </DropdownMenuContent> */}
+  <DropdownMenuContent
+  className="w-80 rounded-3xl p-2 overflow-hidden space-y-1 max-h-full  border  shadow-2xl"
+>
+  <div className="flex items-center gap-3 p-5 border-b">
+    <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center">
+      <User className="w-6 h-6 text-green-600" />
+    </div>
+
+    <div>
+      <h3 className="font-semibold text-gray-800">
+        {session?.user?.name }
+      </h3>
+
+      <p className="text-sm text-gray-400">
+        {session?.user?.email}
+      </p>
+    </div>
+  </div>
+
+  <div className="p-2">
+
+    <DropdownMenuItem className="hover:bg-green-200">
+      <Link
+        href="#"
+        className="flex items-center gap-3 rounded-xl px-3 py-3 cursor-pointer "
+      >
+        <User2 className="w-5 h-5 text-gray-500" />
+        My Profile
+      </Link>
+    </DropdownMenuItem>
+
+    <DropdownMenuItem className="hover:bg-green-200">
+      <Link
+        href="/orders"
+        className="flex items-center gap-3 rounded-xl px-3 py-3 cursor-pointer"
+      >
+        <PackageOpen className="w-5 h-5 text-gray-500" />
+        My Orders
+      </Link>
+    </DropdownMenuItem>
+
+    <DropdownMenuItem className="hover:bg-green-200">
+      <Link
+        href="/wishlist"
+        className="flex items-center gap-3 rounded-xl px-3 py-3 cursor-pointer"
+      >
+        <HeartIcon className="w-5 h-5 text-gray-500" />
+        My Wishlist
+      </Link>
+    </DropdownMenuItem>
+
+    <DropdownMenuItem className="hover:bg-green-200">
+      <Link
+        href="/checkout"
+        className="flex items-center gap-3 rounded-xl px-3 py-3 cursor-pointer"
+      >
+        <FileUser className="w-5 h-5 text-gray-500" />
+        Addresses
+      </Link>
+    </DropdownMenuItem>
+
+    <DropdownMenuSeparator className="my-2" />
+
+    <DropdownMenuItem onClick={()=>handleLogout()} className="text-red-500 hover:bg-red-50 rounded-xl px-3 py-3 cursor-pointer">
+      <SquareArrowRightExit/>
+      Sign Out
+    </DropdownMenuItem>
+
+  </div>
+</DropdownMenuContent>
+</DropdownMenu>
   {/* MENU BUTTON */}
   <button
     className="md:hidden bg-green-600 text-white p-2 rounded-full"
@@ -267,26 +423,37 @@ useEffect(() => {
 
             {/* wishlist and cart*/}
             <div className="flex flex-col  gap-6">
-              <Link href="/wishlist" className="flex items-center  gap-5 ">
-                <Heart /> Wishlist
-              </Link>
+      <div className="relative w-fit">
+  <Link href="/wishlist">
+    <Heart className="cursor-pointer" />
+  </Link>
+
+  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
+    {isWishlistLoading ? <Spinner /> : noOfWishlistItems}
+  </Badge>
+</div>
 
               {/* <Link href="/cart" className="flex items-center gap-2">
                 <ShoppingCart /> Cart
               </Link> */}
               {session && ( <>
-                            <Link href="/cart" className="cursor-pointer relative ">
+                           
+                   <Link href="/cart" className="cursor-pointer relative ">
   <ShoppingCart />
 
   <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
-      { isLoading? <Spinner/> : noOfCartItems} 
+      { isCartLoading? <Spinner/> : noOfCartItems} 
 
    
   </Badge>
+  {/* <CircleUser className="bg-red-500"/> */}
+
   
 </Link>
 
+
 </>)}
+
               
 
             </div>

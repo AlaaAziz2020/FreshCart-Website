@@ -62,28 +62,28 @@ if (category) {
 
   return (
     <main >
-      <div className="container mx-auto ">
+      <div className="container  ">
         
         {brandInfo && (
-<div className="bg-gradient-to-r from-green-500 to-green-400 text-white py-12 px-6 mb-8 ">
+<div className="mx-auto px-15 bg-gradient-to-r from-green-500 to-green-400 text-white py-12  mb-8 ">
     
-    <div className="max-w-6xl ">
+    <div className="max-w-6xl  ">
 
-      <Breadcrumb className="mb-6">
+      <Breadcrumb className="mb-6 ">
         <BreadcrumbList className="text-white/80 text-sm">
 
           <BreadcrumbItem className="hover:text-white ">
             <Link href="/">Home</Link>
           </BreadcrumbItem>
 
-          <BreadcrumbSeparator className="text-white" >
+          <BreadcrumbSeparator className="text-white " >
              /
           </BreadcrumbSeparator >
-          <BreadcrumbItem className="hover:text-white ">
+          <BreadcrumbItem className="hover:text-white text-white ">
           <Link href="/brands">Brands</Link>
           </BreadcrumbItem>
 
-   <BreadcrumbSeparator className="text-white" >
+   {/* <BreadcrumbSeparator className="text-white" >
              /
           </BreadcrumbSeparator >
           <BreadcrumbItem>
@@ -91,11 +91,11 @@ if (category) {
               {brandInfo.name}
             </BreadcrumbPage>
       
-          </BreadcrumbItem>
+          </BreadcrumbItem> */}
 
         </BreadcrumbList>
       </Breadcrumb>
-          <div className="flex items-center gap-6">
+          {/* <div className="flex items-center gap-6">
 
         <div className="bg-white/20  px-2 rounded-xl shadow-lg">
           <Tag className="w-8 h-12 text-white" />
@@ -111,7 +111,7 @@ if (category) {
           </p>
         </div>
 
-      </div>
+      </div> */}
 
     </div>
 

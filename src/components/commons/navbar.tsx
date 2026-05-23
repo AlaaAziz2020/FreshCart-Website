@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import searchicon from "@/components/ui/Search-icon.svg";
 // import logout from "@/components/ui/logout-icon.svg"
 import supporticon from "@/components/ui/support-icon.svg"
-import { ShoppingCart, UserRound, Menu, X, Heart,User, CircleUser, ArrowRight, SquareArrowRightExit, PackageOpen, User2, HeartIcon, Book, FileUser } from "lucide-react";
+import { ShoppingCart, UserRound, Menu, X, Heart,User, CircleUser, ArrowRight, SquareArrowRightExit, PackageOpen, User2, HeartIcon, Book, FileUser, Search } from "lucide-react";
  import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button"
 import {
@@ -207,13 +207,12 @@ signOut({callbackUrl:"/signin"})
 
 
            
-                            <Link href="/cart" className="cursor-pointer relative ">
+          <Link href="/cart" className="cursor-pointer relative ">
   <ShoppingCart />
    {session && ( <>
   <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2 bg-green-700 text-white">
       { isCartLoading? <Spinner/> : noOfCartItems} 
 
-   
   </Badge>
 
   </>)}
@@ -401,66 +400,71 @@ signOut({callbackUrl:"/signin"})
             </div>
 
             {/* SEARCH */}
-            <div className="relative">
+            <div className="relative ">
               <Input
-                className="w-full h-10 rounded-full pr-12"
+                className="w-full h-10 rounded-lg pr-12"
                 placeholder="Search products..."
               />
-              <Image
+              {/* <Image
                 src={searchicon}
                 alt="search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-green-600 p-2 rounded-full"
-                width={18}
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-green-600 p-1  rounded-full"
+                width={20}
                 height={18}
-              />
+              /> */}
+              <div className=" w-7 h-7 pt-1  absolute right-2 top-1/2 -translate-y-1/2 bg-green-600  rounded-sm">
+ <Search size={18}
+  className="text-white m-auto "/>
+              </div>
+             
             </div>
 
             {/* Links */}
             <div className="flex flex-col gap-5 text-lg">
-              <Link href="/home">Home</Link>
-              <Link href="/products">Shop</Link>
-              <Link href="/categories">Categories</Link>
-              <Link href="/brands">Brands</Link>
+              <Link href="/home" onClick={() => setIsOpen(false)}>Home</Link>
+              <Link href="/products" onClick={() => setIsOpen(false)}>Shop</Link>
+              <Link href="/categories" onClick={() => setIsOpen(false)}>Categories</Link>
+              <Link href="/brands" onClick={() => setIsOpen(false)}>Brands</Link>
             </div>
 
             <hr />
 
             {/* wishlist and cart*/}
-            <div className="flex flex-col  gap-6">
-      <div className="relative w-fit">
-  <Link href="/wishlist">
-    <Heart className="cursor-pointer" />
-  </Link>
-
-  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
-    {isWishlistLoading ? <Spinner /> : noOfWishlistItems}
-  </Badge>
+         <div className="flex flex-col gap-6 ">
+  <Link
+  href="/wishlist"
+  className="flex items-center gap-4 relative"
+  onClick={() => setIsOpen(false)}
+>
+    {/* <Heart className="w-6 h-10 text-red-400 bg-red-100 " /> */}
+<div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
+  <Heart className="w-5 h-5 text-red-500" />
 </div>
 
-              {/* <Link href="/cart" className="flex items-center gap-2">
-                <ShoppingCart /> Cart
-              </Link> */}
-              {session && ( <>
-                           
-                   <Link href="/cart" className="cursor-pointer relative ">
-  <ShoppingCart />
-
-  <Badge className="absolute start-full bottom-full -translate-x-1/2 translate-y-1/2">
-      { isCartLoading? <Spinner/> : noOfCartItems} 
-
-   
-  </Badge>
-  {/* <CircleUser className="bg-red-500"/> */}
-
-  
-</Link>
-
-
-</>)}
-
-              
-
-            </div>
+<span className="text-lg font-medium text-gray-600">
+  Wishlist
+</span>
+    {session && (
+      <Badge className="absolute start-full left-9 bottom-full -translate-x-1/2 translate-y-1/2 text-white bg-red-400">
+        {isWishlistLoading ? <Spinner /> : noOfWishlistItems}
+      </Badge>
+    )}
+  </Link> 
+  <Link href="/cart" className="flex items-center gap-4 relative" 
+  onClick={() => setIsOpen(false)}>
+<div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+    <ShoppingCart className="w-10 h-6  text-green-600 bg-green-100" />
+</div>
+<span className="text-lg font-medium text-gray-600">
+ Cart
+</span>
+    {session && (
+      <Badge className="absolute  start-full left-9 bottom-full -translate-x-1/2 translate-y-1/2 bg-green-700 text-white">
+        {isCartLoading ? <Spinner /> : noOfCartItems}
+      </Badge>
+    )}
+  </Link>
+</div>
 
             <hr />
 
@@ -474,12 +478,25 @@ signOut({callbackUrl:"/signin"})
                 Sign Up
               </button>
             </div> */}
-
+       <div className="space-y-1">
+              <div className="grid grid-cols-2 gap-3 pt-1">
+              <Link className="flex items-center justify-center gap-2 px-4 py-3 
+              rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 
+              transition-all" 
+              href="/signin" onClick={() => setIsOpen(false)}>Sign In
+              </Link>
+              <Link className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 
+              border-primary-600 text-green-600 font-semibold hover:bg-green-50 
+              transition-all" 
+              href="/signup" onClick={() => setIsOpen(false)}>Sign Up</Link>
+            </div>
+            </div>
             {/* Support */}
             <div className="bg-gray-100 p-4 rounded-lg">
               <p className="text-sm">Need Help?</p>
               <p className="text-green-600 text-sm">Contact Support</p>
             </div>
+     
 
           </div>
         </div>

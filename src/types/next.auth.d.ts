@@ -11,6 +11,7 @@ declare module "next-auth" {
   interface UserDataI {
     name: string;
     email: string;
+      id: string;
     role: string;
   }
    interface Session {
@@ -23,6 +24,6 @@ declare module "next-auth/jwt" {
   /** Returned by the jwt callback and getToken, when using JWT sessions */
   interface JWT {
     user: UserDataI;
-    idToken?: string;
+    token: string;
   }
 }

@@ -65,9 +65,16 @@ export async function getRemoveReviews(reviewId:string) {
     }
   );
 
-  return response.json();
+  // return response.json();
+   if (!response.ok) {
+    throw new Error("Failed to delete review");
+  }
+
+  return { message: "success" };
+
 }
-export async function getUpdateReview(reviewId: string, reviewData: {  review: string , rating: number }) {
+export async function getUpdateReview(reviewId: string,
+   reviewData: {  review: string , rating: number }) {
   const token = await getUserToken();
   if (!token) throw new Error("Unauthenticated User");
 
@@ -83,8 +90,18 @@ export async function getUpdateReview(reviewId: string, reviewData: {  review: s
     }
   );
 
+  console.log(response);
+
+  const data = await response.json();
+
+  console.log(data);
+
+  return data;
+
   return response.json();
 }
+
+
 
 
 export async function getCreateReview( productId: string,reviewData: {review: string , rating: number }

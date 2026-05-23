@@ -1,22 +1,23 @@
 "use client";
 import { getProductReviews, getCreateReview, getUpdateReview, getRemoveReviews } from "@/actions/review.action";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { Pen, PenIcon, Star, Trash } from "lucide-react";
 import { reviewI } from "@/types/review.type";
+import { useSession } from "next-auth/react";
 
 export default function Reviews({ productId }: { productId: string }) {
   const [reviews, setReviews] = useState<reviewI[]>([]);
   const [editReview, setEditReview] = useState<string | null>(null);
   const [comment, setComment] = useState("");
   const [rating, setRating] = useState(0);
-
+const { data: session } = useSession();
+const formRef = useRef<HTMLDivElement>(null);
   // display reviews
  async function displayReviews() {
   const data = await getProductReviews(productId);
-  setReviews(data.data);
-  console.log(data)
-}
+ 
+setReviews(data?.data || []);}
 
   useEffect(() => {
     displayReviews();
@@ -42,7 +43,8 @@ async function handleSubmit() {
     console.log(err);
   }
 }
-// updatehandlesubmit
+
+// updatehandle
 async function handleUpdate() {
   if (!editReview) return;
 
@@ -66,9 +68,10 @@ async function handleUpdate() {
     reviews.length > 0
       ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
       : 0;
-
+console.log(session);
   //  distribution
   const distribution = [5, 4, 3, 2, 1].map((star) => {
+    
     const count = reviews.filter((r) => r.rating === star).length;
     return {
       star,
@@ -77,7 +80,7 @@ async function handleUpdate() {
   });
 
   return (
-    <div className="mt-12 border rounded-xl p-6 bg-white">
+    <div className="mt-12 border rounded-xl p-6 bg-white mb-12">
       <h2 className="text-2xl font-semibold mb-4">Reviews</h2>
 
       {/* Summary */}
@@ -119,7 +122,9 @@ async function handleUpdate() {
 
       {/* Reviews List */}
       <div className="mt-8 space-y-6">
-        {reviews.map((rev) => (
+  {reviews.map((rev) => {
+    console.log("SESSION ID:", session?.user?.id);
+    console.log("REVIEW USER ID:", rev.user?._id);
 //           <div key={rev._id} className="border-b pb-4">
 //             <div className="flex items-center justify-between">
 //               <h4 className="font-semibold">{rev.user?.name}</h4>
@@ -146,7 +151,9 @@ async function handleUpdate() {
 //   Edit
 // </button>
 //           </div>
+return(
 <div key={rev._id} className="border-b pb-4">
+  
   <div className="flex items-center justify-between">
     <h4 className="font-semibold">{rev.user?.name}</h4>
     <span className="text-gray-400 text-sm">
@@ -161,43 +168,69 @@ async function handleUpdate() {
   </div>
 
   <p className="text-gray-700 mt-2">{rev.review}</p>
-
-<div className="flex gap-2 mt-2 border border-red-500">    
+{session?.user?.id === rev.user?._id && (
+<div className="flex gap-2 mt-2 ">    
     {/*  Edit */}
+    
 <button
-  onClick={() => {
+onClick={() => {
+  console.log("EDIT REVIEW ID:", rev._id);
+
+  setComment(rev.review);
+  setRating(rev.rating);
+  setEditReview(rev._id);
+
+  formRef.current?.scrollIntoView({
+    behavior: "smooth",
+  });
+}}
  
-    setEditReview(rev._id);
-    displayReviews();
-  }}
-  className="flex bg-blue-500 text-black px-3 py-1 rounded border border-black cursor-pointer"
+  className="flex items-center justify-center bg-green-600 text-black  w-25 rounded 
+   cursor-pointer"
 >
-  <PenIcon/>
+
+  <PenIcon className="pt-1  text-white w-4 mx-1" />
+        <span className="text-white text-md p-1">
    Edit
+   </span>
 </button>
 
 
-
     <button
-      onClick={async () => {
-        await getRemoveReviews(rev._id);
-        displayReviews();
-      }}
-      className="bg-red-500 text-black px-3 py-1 rounded flex cursor-pointer"
+onClick={async () => {
+  try {
+    const response = await getRemoveReviews(rev._id);
+
+    console.log(response);
+
+    if (response.message === "success") {
+      await displayReviews();
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}}
+      
+      className="bg-red-600  px-3 py-1 rounded flex cursor-pointer"
     >
-      <Trash />
-      Delete
+      <Trash className="pt-1 text-white w-4 mx-2" />
+
+      <span className="text-white text-md p-1">
+        Delete
+        </span>
     </button>
 
   </div>
+)}
 </div>
-          
-        ))}
-      </div>
+
+);
+})}
+</div>
 
       {/* Write Review */}
-      <div className="mt-10 space-y-4">
-        <h3 className="text-lg font-semibold">Write a Review</h3>
+<div ref={formRef} className="mt-10 space-y-4">
+          <h3 className="text-lg font-semibold">Write a Review</h3>
 
         {/* Rating */}
         <div className="flex gap-2">
@@ -230,9 +263,10 @@ async function handleUpdate() {
           Submit Review
         </button> */}
         {editReview ? (
+          
   <button
     onClick={handleUpdate}
-    className="bg-blue-600 text-white px-4 py-2 rounded-lg"
+    className="bg-green-700 text-white px-4 py-2 rounded-lg "
   >
     Save Changes
   </button>

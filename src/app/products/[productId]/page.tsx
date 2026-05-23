@@ -52,7 +52,7 @@ export default async function ProductDetails({
   
   <main>
   <div className=" container  mx-auto  max-w-5xl ">
-    <Breadcrumb className="pb-3">
+    <Breadcrumb className="pb-5 mt-7">
       <BreadcrumbList>
 
         <BreadcrumbItem>

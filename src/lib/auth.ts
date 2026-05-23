@@ -32,11 +32,11 @@ export const authOptions: NextAuthOptions = {
             // const decodedToken = jwtDecode(data.token);
             const decodedToken = jwtDecode<DecodedToken>(data.token); 
             console.log(decodedToken,"decoded token");
-  return {
-    id: decodedToken.id,
-    user: data.user,
-    token: data.token,
-  };
+ return {
+            id: decodedToken.id,
+            user: data.user,
+            token: data.token,
+          };
 } else {
   // error
   throw new Error(data.message || "Something Went Wrong")
@@ -49,7 +49,10 @@ export const authOptions: NextAuthOptions = {
 callbacks: {
   async jwt({ token, user }) {
     if (user) {
-      token.user = user.user;
+      token.user = {
+        ...user.user,
+           id: user.id
+      };
       token.token = user.token;
     }
     return token;

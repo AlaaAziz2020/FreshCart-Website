@@ -1,6 +1,6 @@
 "use client"
 import React from "react";
-import { Phone, Mail, User,UserPlus } from "lucide-react";
+import { Phone, Mail, User,UserPlus, SquareArrowRightExit, User2 } from "lucide-react";
 import uppercar from "@/components/ui/upper-car.svg"
 import Image from "next/image";
 import arrivalicon from "@/components/ui/arrivals-icon.svg"
@@ -119,6 +119,7 @@ export default function Uppernav() {
 
       <div className="flex items-center gap-2 cursor-pointer group ">
         {/* <Image src={signinicon} alt="" /> */}
+          {!session && <>
       <Link  href="/signin" className="flex ">
           <User className="w-4 text-gray-600 transition group-hover:text-green-600"  />
         <span 
@@ -126,24 +127,42 @@ export default function Uppernav() {
           Sign In
         </span>
       </Link>
-    
+    </>}
       </div>
+      
 
       <div className="flex items-center gap-2 cursor-pointer group">
         {session && <>
-        <p className="text-sm hover:text-green-600"> {`welcome ${session.user?.name}`}</p>
+        <p className="text-sm hover:text-green-600 flex">
+           <User2 className="px-1"/> {`welcome ${session.user?.name}`}</p>
         </>}
         </div>
               <div className="flex items-center gap-2 cursor-pointer group">
 
         {/* <Image src={signupicon} alt="" /> */}
+         {!session && <>
               <Link href="/signup" className="flex items-center gap-1">
 
         <UserPlus className=" text-[13px] font-semibold transition group-hover:text-green-500 w-4" />
+                
+
         <span className="text-[13px] font-semibold text-gray-600 whitespace-nowrap group-hover:text-green-500">
           Sign Up
         </span>
         </Link>
+        </>}
+                 { session && <>
+
+                 <Link href="/signup" className="flex items-center gap-1">
+
+       <SquareArrowRightExit className=" text-[13px] font-semibold transition group-hover:text-green-500 w-4" />
+  
+
+        <span className="text-[13px] font-semibold text-gray-600 whitespace-nowrap group-hover:text-green-500">
+          Sign out
+        </span>
+        </Link>
+        </>}
       </div>
 
     </div>

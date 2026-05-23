@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,11 +25,12 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { signIn } from "next-auth/react";
 import Image from "next/image";
-import { Clock, Group, Lock, Mail, Star, Users, Van } from "lucide-react";
+import { Clock, Eye, EyeOff, Group, Lock, Mail, Star, Users, Van } from "lucide-react";
 import Link from "next/link";
 
 
 export default function SignIn() {
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter()
   const form = useForm({
     resolver:zodResolver(loginSchema),
@@ -291,6 +292,7 @@ async function handleLogin(data: loginTypeSchema) {
                     <Controller
   name="password"
   control={form.control}
+  
   render={({ field, fieldState }) => (
     <Field data-invalid={fieldState.invalid}>
       <div className="flex items-center justify-between mb-2">
@@ -311,11 +313,19 @@ async function handleLogin(data: loginTypeSchema) {
           size={17}
           className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600"
         />
+<button
+  type="button"
+  onClick={() => setShowPassword(!showPassword)}
+  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+>
+  {showPassword ? <EyeOff /> : <Eye />}
+</button>
 
         <Input
           {...field}
           id={field.name}
-          type="password"
+  type={showPassword ? "text" : "password"}
+          
           placeholder="Enter your password"
           autoComplete="off"
           className="w-full h-12 px-4 py-3 pl-12 pr-12 border-2 border-gray-200 rounded-lg  transition-all"

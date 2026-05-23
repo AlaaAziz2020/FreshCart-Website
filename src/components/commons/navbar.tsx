@@ -172,7 +172,7 @@ signOut({callbackUrl:"/signin"})
 {/* SUPPORT */}
 <div className="hidden md:flex items-center gap-2">
   <div className="pt-3 pb-3 px-3 bg-green-50  rounded-full cursor-pointer">
-    <Image className="w-4" src={supporticon} alt="" />
+    <Image className="w-5" src={supporticon} alt="" />
   </div>
   <div className="border-r border-gray-200 px-3 cursor-pointer flex flex-col">
     <p className=" text-[12px] text-gray-400 ">Support</p>
@@ -222,13 +222,17 @@ signOut({callbackUrl:"/signin"})
 
 
   {/* Sign in */}
+  { !session && (<>
+  
   <button className="hidden md:flex justify-center gap-1  bg-green-600 text-white font-bold h-11 pt-2  pb-3  w-30  rounded-full cursor-pointer">
     <User className="w-4 pt-1" />
+    
     <Link href="/signin">
    
     <span className="text-sm pt-1">Sign In</span>
      </Link>
   </button>
+  </>)}
 <DropdownMenu>
   <DropdownMenuTrigger>
     <CircleUser className="cursor-pointer w-7 h-10 text-gray-700 relative" />

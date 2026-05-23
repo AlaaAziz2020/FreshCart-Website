@@ -3,33 +3,37 @@ import * as z from "zod";
 export const registerSchema = z.object({
   name: z
     .string()
-    .nonempty("Name Required")
+    .nonempty("*Please enter your name")
     .min(6, "min is 6 Chars")
     .max(20, "max is 20 Chars"),
 
   email: z
     .string()
-    .nonempty("Email Is Required")
-    .email("Email is not Valid"),
+    .nonempty("*Please enter your email")
+    .email("*Invalid email address"),
 
   password: z
     .string()
-    .nonempty("Password Is Required")
+    .nonempty("*Please enter your password")
     .min(7, "min is 7 chars"),
 
   rePassword: z
     .string()
-    .nonempty("Re-Password Is Required")
+    .nonempty("*Please confirm your password")
     .min(7, "min is 7 chars"),
-
+terms: z.boolean().refine((val) => val === true, {
+  message: "*You must accept the terms and conditions",
+  
+}),
   phone: z
     .string()
-    .nonempty("Phone is Required")
-    .regex(/^01[0125][0-9]{8}$/),
+    .nonempty("*Please enter your phone number")
+  .regex(/^01[0125][0-9]{8}$/, "*Only Egyptian phone numbers are allowed"),
 }).refine((data) => data.password === data.rePassword, {
   path: ["rePassword"],
   message: "Passwords Not Match",
 });
+
 
 export type registerTypeSchema = z.infer<typeof registerSchema>;
 
